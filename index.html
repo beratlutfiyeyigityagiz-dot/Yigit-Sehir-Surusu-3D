@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Yiğit Şehir Sürüşü 3D</title>
 <style>
-:root{--glass:rgba(8,19,35,.84);--line:rgba(255,255,255,.2)}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8fc7ed;color:#fff;font-family:system-ui,Arial}#game{position:fixed;inset:0}canvas{display:block}.panel{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:15px;box-shadow:0 8px 24px #00172b55}#top{position:absolute;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}#brand,#stats{padding:8px 11px;font-weight:800}#stats{text-align:right;font-variant-numeric:tabular-nums}#menu{position:absolute;top:69px;left:9px;width:min(190px,48vw);padding:8px;display:grid;gap:6px;max-height:68vh;overflow:auto}button{border:1px solid #ffffff28;color:#fff;background:linear-gradient(135deg,#168cff,#0756b5);border-radius:11px;padding:9px 10px;font-weight:700;font-size:12px;cursor:pointer;touch-action:manipulation}button.secondary{background:#172b43}button.active{outline:2px solid #8ed0ff}#controls{position:absolute;bottom:12px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.cluster{display:flex;gap:8px;align-items:end;pointer-events:auto}.pad{width:54px;height:54px;border-radius:50%;font-size:22px;padding:0;background:#102c49dd;touch-action:none}.pedals{display:grid;grid-template-columns:60px 60px;gap:7px}.pedal{height:62px}#hint{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);padding:6px 10px;font-size:10px;white-space:nowrap}#modal{position:fixed;inset:0;background:#06111dcc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:15}#modal .box{width:min(440px,100%);padding:20px;text-align:center}#modal h1{margin:0 0 6px;font-size:24px}#modal p{color:#c5d7e9;font-size:13px;line-height:1.45}#modal .actions{display:grid;gap:8px;margin-top:14px}#toast{position:absolute;top:62px;left:50%;transform:translateX(-50%);padding:8px 12px;display:none;font-size:12px;z-index:4}#radio{position:absolute;right:9px;top:69px;width:145px;padding:8px;display:none;z-index:2}#radio button{width:100%;margin-top:5px}#onlinePanel{position:absolute;inset:0;background:#06111dcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:6}#onlinePanel .box{width:min(390px,100%);padding:18px}#raceBanner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#00101a88;z-index:8;font-size:clamp(54px,15vw,120px);font-weight:1000;text-shadow:0 5px 20px #000;text-align:center}#wallet{position:absolute;right:9px;top:125px;padding:8px 10px;font-weight:900}#extras{position:absolute;right:9px;bottom:90px;display:grid;gap:6px;z-index:3}#extras button{min-width:90px}#damageMsg{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-weight:900;font-size:22px;color:#ffcf55;text-shadow:0 2px 8px #000;display:none;z-index:7;text-align:center}#onlinePanel .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+:root{--glass:rgba(8,19,35,.84);--line:rgba(255,255,255,.2)}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8fc7ed;color:#fff;font-family:system-ui,Arial}#game{position:fixed;inset:0}canvas{display:block}.panel{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:15px;box-shadow:0 8px 24px #00172b55}#top{position:absolute;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}#brand,#stats{padding:8px 11px;font-weight:800}#stats{text-align:right;font-variant-numeric:tabular-nums}#menu{position:absolute;top:69px;left:9px;width:min(190px,48vw);padding:8px;display:grid;gap:6px;max-height:68vh;overflow:auto}button{border:1px solid #ffffff28;color:#fff;background:linear-gradient(135deg,#168cff,#0756b5);border-radius:11px;padding:9px 10px;font-weight:700;font-size:12px;cursor:pointer;touch-action:manipulation}button.secondary{background:#172b43}button.active{outline:2px solid #8ed0ff}#gas,#brake{touch-action:none;user-select:none;-webkit-user-select:none}#controls{position:absolute;bottom:12px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.cluster{display:flex;gap:8px;align-items:end;pointer-events:auto}.pad{width:54px;height:54px;border-radius:50%;font-size:22px;padding:0;background:#102c49dd;touch-action:none}.pedals{display:grid;grid-template-columns:60px 60px;gap:7px}.pedal{height:62px}#hint{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);padding:6px 10px;font-size:10px;white-space:nowrap}#modal{position:fixed;inset:0;background:#06111dcc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:15}#modal .box{width:min(440px,100%);padding:20px;text-align:center}#modal h1{margin:0 0 6px;font-size:24px}#modal p{color:#c5d7e9;font-size:13px;line-height:1.45}#modal .actions{display:grid;gap:8px;margin-top:14px}#toast{position:absolute;top:62px;left:50%;transform:translateX(-50%);padding:8px 12px;display:none;font-size:12px;z-index:4}#radio{position:absolute;right:9px;top:69px;width:145px;padding:8px;display:none;z-index:2}#radio button{width:100%;margin-top:5px}#onlinePanel{position:absolute;inset:0;background:#06111dcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:6}#onlinePanel .box{width:min(390px,100%);padding:18px}#raceBanner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#00101a88;z-index:8;font-size:clamp(54px,15vw,120px);font-weight:1000;text-shadow:0 5px 20px #000;text-align:center}#wallet{position:absolute;right:9px;top:125px;padding:8px 10px;font-weight:900}#extras{position:absolute;right:9px;bottom:90px;display:grid;gap:6px;z-index:3}#extras button{min-width:90px}#damageMsg{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-weight:900;font-size:22px;color:#ffcf55;text-shadow:0 2px 8px #000;display:none;z-index:7;text-align:center}#onlinePanel .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 #travelVote{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:18px;background:#020914d9;backdrop-filter:blur(8px)}#travelVote .box{width:min(390px,100%);padding:22px;text-align:center}#travelVote h2{margin:0 0 10px;font-size:23px}#travelVote p{color:#d5e5f5;line-height:1.5;font-size:14px}#travelVote .voteActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}#travelVote .voteActions button{min-height:48px;font-size:15px}#travelVoteNo{background:#334155}#onlinePanel input{width:100%;padding:12px;border-radius:10px;border:1px solid #789;background:#10243a;color:white;font-size:20px;letter-spacing:5px;text-align:center}#onlineStatus{font-size:12px;color:#c7d9eb;min-height:18px;margin-top:8px}#roomCode{font-size:27px;letter-spacing:6px;text-align:center;padding:10px;color:#8ed0ff;font-weight:900}#closeOnline{width:100%;margin-top:10px}@media(max-width:520px){#menu{width:145px}#menu button{padding:7px;font-size:10px}.pad{width:50px;height:50px}.pedals{grid-template-columns:55px 55px}.pedal{height:58px}#hint{font-size:9px}}
 
 #garageScreen{position:fixed;inset:0;z-index:9;display:none;background:linear-gradient(180deg,#06162cf2,#07182eeF);padding:10px;overflow:hidden;color:#fff}
@@ -28,6 +28,36 @@
 #glbFile{display:none}.garageHint{font-size:11px;color:#b8d4ed;text-align:center}
 @media(max-width:650px){#garageScreen{padding:6px;gap:6px}.garageTop{height:46px;grid-template-columns:auto 1fr auto;padding:5px}.garageTitle{font-size:13px}.garageBody{grid-template-columns:74px minmax(0,1fr);gap:6px}.garageNav{margin-top:7vh;padding:5px;gap:6px}.garageNav button{min-height:44px;padding:5px 3px;font-size:9px;text-align:center}.garageInfo{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0;padding:7px 9px}.garageInfo h2{grid-column:1/-1;margin:0;font-size:13px}.garageInfo p{margin:2px;font-size:10px}.garageInfo .garageStat,.garageInfo .garageBar{display:none}.garageInfo #chooseGlb{font-size:10px;padding:7px}.garageInfo #glbStatus{display:none}.garageShow{min-height:0}.garageShow:after{left:8px;top:8px;font-size:10px}#garageVehicles{min-height:57px;gap:6px}#garageVehicles button{height:54px;min-width:104px;font-size:9px}#garageDrive{width:75vw;min-height:52px;font-size:19px}}
 
+
+@media (orientation:landscape) and (max-height:520px){
+ #top{top:5px;left:6px;right:6px;gap:5px}
+ #brand,#stats{padding:4px 7px;font-size:10px}
+ #menu{top:48px;left:6px;width:126px;max-height:48vh;padding:5px;gap:4px}
+ #menu button{padding:5px 6px;font-size:9px;border-radius:8px}
+ #controls{left:7px;right:7px;bottom:6px}
+ .cluster{gap:5px}
+ .pad{width:39px;height:39px;font-size:17px}
+ .pedals{grid-template-columns:48px 48px;gap:5px}
+ .pedal{height:44px;padding:3px;font-size:10px}
+ #extras{right:6px;bottom:57px;gap:4px}
+ #extras button{min-width:65px;padding:5px 6px;font-size:9px}
+ #wallet{right:6px;top:82px;padding:5px 7px;font-size:10px}
+ #radio{right:6px;top:48px;width:116px;padding:5px}
+ #hint{bottom:55px;padding:4px 7px;font-size:8px}
+ #steeringWheel{bottom:52px;width:76px!important;height:76px!important;font-size:34px!important;border-width:6px!important}
+ #joystick{bottom:52px;width:88px!important;height:88px!important}
+ #joystickThumb{left:25px!important;top:25px!important;width:34px!important;height:34px!important}
+ #restoreButtons{top:5px!important;right:6px!important;padding:6px 8px!important;font-size:9px}
+ #settingsPanel .box{max-height:92dvh;overflow:auto}
+}
+@media (orientation:landscape) and (max-height:380px){
+ #menu{max-height:42vh}
+ #controls{bottom:3px}
+ .pad{width:34px;height:34px}
+ .pedals{grid-template-columns:42px 42px}
+ .pedal{height:38px}
+ #extras{bottom:46px}
+}
 </style></head><body>
 <div id="game"></div><div id="top"><div id="brand" class="panel">🚘 YİĞİT ŞEHİR SÜRÜŞÜ</div><div id="stats" class="panel"><b id="speed">0</b> km/sa<br><small id="engineState">Motor kapalı</small><br><small id="netState">Çevrim dışı</small></div></div>
 <div id="menu" class="panel"><button id="engine">🔑 Arabayı çalıştır</button><button id="camera" class="secondary">📷 Kamera: Dış</button><button id="fly" class="secondary">🪽 Uçma modu: Kapalı</button><button id="flip" class="secondary">↻ Havada takla</button><button id="leftSignal" class="secondary">⬅ Sol sinyal</button><button id="rightSignal" class="secondary">Sağ sinyal ➡</button><button id="hazard" class="secondary">⚠ Dörtlüler</button><button id="horn" class="secondary">📣 Korna</button><button id="radioToggle" class="secondary">♫ Radyo</button><button id="garage" class="secondary">🚗 Garaj / Araç seç</button><button id="room" class="secondary">🌐 Çevrim içi oda</button><button id="activitiesOpen" class="secondary">🎮 Etkinlikler</button><button id="backroomsEnter" class="secondary">🟨 BACKROOMS'A GİR</button><button id="backroomsExit" class="secondary" style="display:none">🌆 ŞEHRE GERİ DÖN</button><button id="settingsOpen" class="secondary">⚙️ Ayarlar</button><button id="menuMinimize" class="secondary" style="width:100%;margin-top:4px">⬇️ MENÜYÜ KÜÇÜLT</button></div>
@@ -64,7 +94,7 @@
 <hr style="border-color:#ffffff33;margin:16px 0"><h3 style="margin:0 0 8px">🔊 SES AYARLARI</h3>
 <label style="display:block;margin:10px 0 5px">Motor sesi: <b id="motorVolumeValue">70</b>%</label><input id="motorVolume" type="range" min="0" max="100" value="70" style="width:100%;accent-color:#168cff">
 <label style="display:block;margin:10px 0 5px">Radyo / şarkı sesi: <b id="radioVolumeValue">70</b>%</label><input id="radioVolume" type="range" min="0" max="100" value="70" style="width:100%;accent-color:#168cff">
-<label style="display:block;margin:10px 0 5px">Çalıştırma sesi: <b id="startVolumeValue">70</b>%</label><input id="startVolume" type="range" min="0" max="100" value="70" style="width:100%;accent-color:#168cff"><label style="display:block;margin:14px 0 5px">Direksiyon kontrolü</label><select id="steeringMode" style="width:100%;padding:11px;border-radius:9px;background:#10243a;color:white"><option value="buttons">Sağ / sol tuşları</option><option value="wheel">Direksiyon</option><option value="joystick">Joystick</option></select><hr style="border-color:#ffffff33;margin:16px 0"><h3 style="margin:0 0 8px">HAKKINDA</h3><p style="margin:5px 0">Sürüm: 1.3.0</p><p style="margin:5px 0">Yapımcı: Yiğit Simülasyon</p><p style="text-align:center;font-weight:900;margin:18px 0 4px">Yiğit Simülasyon</p><button id="minimizeButtons" class="secondary" style="width:100%;margin-top:10px">⬇️ TUŞLARI KÜÇÜLT</button><button id="settingsClose" style="width:100%;margin-top:10px">KAPAT</button></div></div>
+<label style="display:block;margin:10px 0 5px">Çalıştırma sesi: <b id="startVolumeValue">70</b>%</label><input id="startVolume" type="range" min="0" max="100" value="70" style="width:100%;accent-color:#168cff"><label style="display:block;margin:14px 0 5px">Direksiyon kontrolü</label><select id="steeringMode" style="width:100%;padding:11px;border-radius:9px;background:#10243a;color:white"><option value="buttons">Sağ / sol tuşları</option><option value="wheel">Direksiyon</option><option value="joystick">Joystick</option><option value="tilt">📱 Telefonu sağa-sola eğ</option></select><button id="landscapeMode" class="secondary" style="width:100%;margin-top:9px">📱 YATAY EKRANA GEÇ</button><p style="font-size:11px;color:#c5d7e9;margin:6px 0">Eğim kontrolü için telefonun hareket sensörüne izin ver.</p><hr style="border-color:#ffffff33;margin:16px 0"><h3 style="margin:0 0 8px">HAKKINDA</h3><p style="margin:5px 0">Sürüm: 1.3.0</p><p style="margin:5px 0">Yapımcı: Yiğit Simülasyon</p><p style="text-align:center;font-weight:900;margin:18px 0 4px">Yiğit Simülasyon</p><button id="minimizeButtons" class="secondary" style="width:100%;margin-top:10px">⬇️ TUŞLARI KÜÇÜLT</button><button id="settingsClose" style="width:100%;margin-top:10px">KAPAT</button></div></div>
 <button id="restoreButtons" style="display:none;position:fixed;right:10px;top:10px;z-index:20;padding:11px 14px">⬆️ TUŞLARI GETİR</button>
 <div id="steeringWheel" style="display:none;position:fixed;left:50%;bottom:82px;transform:translateX(-50%);z-index:4;width:104px;height:104px;border:8px solid #d7e6f4;border-radius:50%;background:#102b48cc;color:white;font-size:48px;touch-action:none;user-select:none">◉</div><div id="joystick" style="display:none;position:fixed;left:18px;bottom:82px;z-index:4;width:112px;height:112px;border:2px solid #b9d7ef88;border-radius:50%;background:#102b4888;touch-action:none"><div id="joystickThumb" style="position:absolute;left:34px;top:34px;width:40px;height:40px;border-radius:50%;background:#d8edff;border:2px solid #168cff"></div></div>
 <div id="onlinePanel"><div class="box panel"><h3 style="margin:0;text-align:center">🌐 ÇEVRİM İÇİ ODA</h3><div class="cols"><div><button id="createRoom" style="width:100%;height:70px">＋ ODA OLUŞTUR</button><small>6 haneli kod üret</small></div><div><button id="showJoin" class="secondary" style="width:100%;height:70px">⇥ ODAYA KATIL</button><small>Mevcut oda kodunu gir</small></div></div><div id="roomCodeWrap" style="display:none"><small>ARKADAŞINLA PAYLAŞ</small><div id="roomCode">------</div></div><div id="joinWrap" style="display:none"><input id="joinCode" inputmode="numeric" maxlength="6" placeholder="6 HANELİ KOD"><button id="joinRoom" style="width:100%;margin-top:8px">Odaya katıl</button></div><div id="onlineStatus">Render sunucu adresi bağlanınca odalar çalışır.</div><button id="closeOnline" class="secondary">Kapat</button></div></div>
@@ -87,7 +117,7 @@ const grass=mat(0x548c45),road=mat(0x303840),mark=mat(0xf5f2d9),glass=mat(0x6bbb
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(800,800),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
 // Backrooms Level 0: geniş, birbirine açılan sarı odalar, halı, kolonlar ve floresan tavan.
 const backroomsGroup=new THREE.Group();backroomsGroup.position.set(500,0,0);backroomsGroup.visible=false;scene.add(backroomsGroup);
-const BR_N=25,BR_CELL=14,BR_SIZE=BR_N*BR_CELL,BR_HALF=BR_SIZE/2;
+const BR_N=41,BR_CELL=14,BR_SIZE=BR_N*BR_CELL,BR_HALF=BR_SIZE/2;
 function brCanvasTexture(draw,repeatX=8,repeatY=8){
  const c=document.createElement('canvas');c.width=512;c.height=512;const ctx=c.getContext('2d');draw(ctx,c.width,c.height);
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repeatX,repeatY);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
@@ -124,12 +154,14 @@ const ceilingTex=brCanvasTexture((ctx,w,h)=>{
  for(let x=0;x<=w;x+=32){ctx.fillStyle='rgba(111,101,70,.42)';ctx.fillRect(x,0,2,h);ctx.fillStyle='rgba(255,255,225,.48)';ctx.fillRect(x+2,0,1,h);}
  for(let y=0;y<=h;y+=32){ctx.fillStyle='rgba(111,101,70,.42)';ctx.fillRect(0,y,w,2);ctx.fillStyle='rgba(255,255,225,.48)';ctx.fillRect(0,y+2,w,1);}
 },12,12);
-const brFloorMat=new THREE.MeshStandardMaterial({map:carpetTex,color:0xffffff,roughness:1});
+const brFloorMat=new THREE.MeshStandardMaterial({map:carpetTex,color:0xffffff,roughness:1,side:THREE.DoubleSide,depthWrite:true});
 const brCeilingMat=new THREE.MeshStandardMaterial({map:ceilingTex,color:0xffffff,roughness:1,side:THREE.DoubleSide});
 const brWall=new THREE.MeshStandardMaterial({map:wallTex,color:0xffffff,roughness:.98});
 const brWallAlt=new THREE.MeshStandardMaterial({map:wallTex,color:0xe0d18a,roughness:.98});
 const brTrim=mat(0x887943,.95),brLight=new THREE.MeshBasicMaterial({color:0xfff7d8});
-const brFloor=new THREE.Mesh(new THREE.PlaneGeometry(BR_SIZE+8,BR_SIZE+8),brFloorMat);brFloor.rotation.x=-Math.PI/2;brFloor.position.y=-.12;backroomsGroup.add(brFloor);
+const brFloorBacking=new THREE.Mesh(new THREE.PlaneGeometry(BR_SIZE+12,BR_SIZE+12),new THREE.MeshBasicMaterial({color:0x9f9057,side:THREE.DoubleSide,depthWrite:true}));
+brFloorBacking.rotation.x=-Math.PI/2;brFloorBacking.position.y=-.24;backroomsGroup.add(brFloorBacking);
+const brFloor=new THREE.Mesh(new THREE.PlaneGeometry(BR_SIZE+8,BR_SIZE+8),brFloorMat);brFloor.rotation.x=-Math.PI/2;brFloor.position.y=-.045;backroomsGroup.add(brFloor);
 const brCeiling=new THREE.Mesh(new THREE.PlaneGeometry(BR_SIZE+8,BR_SIZE+8),brCeilingMat);brCeiling.rotation.x=Math.PI/2;brCeiling.position.y=8.2;backroomsGroup.add(brCeiling);
 const brCells=Array.from({length:BR_N},()=>Array.from({length:BR_N},()=>({walls:[1,1,1,1],seen:false})));
 const brDirs=[[-1,0,0,2],[0,1,1,3],[1,0,2,0],[0,-1,3,1]];
@@ -196,7 +228,7 @@ const citySolidRects=[];
 const citySolidCircles=[];
 function addCityRect(x,z,w,d,kind='obstacle'){citySolidRects.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,kind});}
 function addCityCircle(x,z,r,kind='obstacle'){citySolidCircles.push({x,z,r,kind});}
-function roadStrip(x,z,w,d){box(w,.08,d,road,x,0,z);if(w>d){for(let p=-w/2+4;p<w/2;p+=8)box(3,.015,.16,mark,x+p,.052,z)}else for(let p=-d/2+4;p<d/2;p+=8)box(.16,.015,3,mark,x,.052,z+p)}
+function roadStrip(x,z,w,d){if(w>d)w+=5;else if(d>w)d+=5;box(w,.08,d,road,x,0,z);if(w>d){for(let p=-w/2+4;p<w/2;p+=8)box(3,.015,.16,mark,x+p,.052,z)}else for(let p=-d/2+4;p<d/2;p+=8)box(.16,.015,3,mark,x,.052,z+p)}
 // Expanded city road network: a much longer main avenue, a wide cross boulevard,
 // parallel side roads and several connecting streets on both sides.
 roadStrip(0,0,20,700);                 // long main road (north-south)
@@ -245,7 +277,7 @@ function addTrafficLight(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0
 [[-13,-13,0],[13,-13,Math.PI/2],[-13,13,-Math.PI/2],[13,13,Math.PI]].forEach(a=>addTrafficLight(...a));
 box(105,.08,65,concrete,-145,.02,-105);box(14,.1,190,road,-145,.08,-105);for(let z=-190;z<0;z+=12)box(.5,.02,5,mark,-145,.15,z);
 const car=new THREE.Group();scene.add(car);car.position.set(0,.55,0);const visual=new THREE.Group();car.add(visual);
-let inBackrooms=false,cityReturnPosition=new THREE.Vector3(0,.55,0),cityReturnRotation=0;function enterBackrooms(){if(inBackrooms)return;cityReturnPosition.copy(car.position);cityReturnRotation=car.rotation.y;inBackrooms=true;scene.background=new THREE.Color(0x93864b);scene.fog=new THREE.Fog(0x93864b,35,105);backroomsGroup.visible=true;cityHemi.intensity=.72;sun.visible=false;backroomsAmbient.visible=true;backroomsPointLights.forEach(light=>light.visible=true);raceGroup.visible=false;raceActive=false;speed=0;car.position.set(500+backroomsSpawn.x,.55,backroomsSpawn.z);car.rotation.y=0;driveOrbit.target.set(car.position.x,1.5,car.position.z);camera.position.set(car.position.x,7,car.position.z-11);driveOrbit.update();$('backroomsEnter').style.display='none';$('backroomsExit').style.display='block';$('engineState').textContent='Backrooms';sound(92,1.9,'sine',.12);sound(58,2.1,'triangle',.045);toast('Büyük Backrooms labirentine girdin. Keşfet!');}function exitBackrooms(){if(!inBackrooms)return;inBackrooms=false;scene.background=citySceneBackground;scene.fog=citySceneFog;cityHemi.intensity=2;sun.visible=true;backroomsAmbient.visible=false;backroomsPointLights.forEach(light=>light.visible=false);speed=0;car.position.copy(cityReturnPosition);car.rotation.y=cityReturnRotation;driveOrbit.target.set(car.position.x,car.position.y+1,car.position.z);camera.position.set(car.position.x,car.position.y+7,car.position.z-11);driveOrbit.update();$('backroomsEnter').style.display='';$('backroomsExit').style.display='none';$('engineState').textContent=engine?'Motor açık':'Motor kapalı';toast('Şehre geri döndün.')}$('backroomsEnter').onclick=()=>{if(roomId&&socket?.connected)requestRoomTravel('backrooms');else enterBackrooms()};$('backroomsExit').onclick=()=>{if(roomId&&socket?.connected)requestRoomTravel('city');else exitBackrooms()};
+let inBackrooms=false,cityReturnPosition=new THREE.Vector3(0,.55,0),cityReturnRotation=0;function enterBackrooms(){if(inBackrooms)return;cityReturnPosition.copy(car.position);cityReturnRotation=car.rotation.y;inBackrooms=true;scene.background=new THREE.Color(0x93864b);scene.fog=new THREE.Fog(0x93864b,55,185);backroomsGroup.visible=true;cityHemi.intensity=.72;sun.visible=false;backroomsAmbient.visible=true;backroomsPointLights.forEach(light=>light.visible=true);raceGroup.visible=false;raceActive=false;speed=0;car.position.set(500+backroomsSpawn.x,.55,backroomsSpawn.z);car.rotation.y=0;driveOrbit.target.set(car.position.x,1.5,car.position.z);camera.position.set(car.position.x,7,car.position.z-11);driveOrbit.update();$('backroomsEnter').style.display='none';$('backroomsExit').style.display='block';$('engineState').textContent='Backrooms';sound(92,1.9,'sine',.12);sound(58,2.1,'triangle',.045);toast('Büyük Backrooms labirentine girdin. Keşfet!');}function exitBackrooms(){if(!inBackrooms)return;inBackrooms=false;scene.background=citySceneBackground;scene.fog=citySceneFog;cityHemi.intensity=2;sun.visible=true;backroomsAmbient.visible=false;backroomsPointLights.forEach(light=>light.visible=false);speed=0;car.position.copy(cityReturnPosition);car.rotation.y=cityReturnRotation;driveOrbit.target.set(car.position.x,car.position.y+1,car.position.z);camera.position.set(car.position.x,car.position.y+7,car.position.z-11);driveOrbit.update();$('backroomsEnter').style.display='';$('backroomsExit').style.display='none';$('engineState').textContent=engine?'Motor açık':'Motor kapalı';toast('Şehre geri döndün.')}$('backroomsEnter').onclick=()=>{if(roomId&&socket?.connected)requestRoomTravel('backrooms');else enterBackrooms()};$('backroomsExit').onclick=()=>{if(roomId&&socket?.connected)requestRoomTravel('city');else exitBackrooms()};
 const fallbackBody=box(2.2,.65,4.5,mat(0x0878e8,.28,.55),0,.35,0,visual);box(1.65,.8,2.2,glass,0,1.02,-.25,visual);box(1.8,.12,1.8,mat(0x0756a8,.3,.5),0,1.48,-.25,visual);
 const wheelMat=mat(0x101317,.95),rim=mat(0xc2cbd3,.28,.85),wheels=[];for(const x of [-1.2,1.2])for(const z of [-1.42,1.42]){let w=new THREE.Group();w.position.set(x,.08,z);let t=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.25,18),wheelMat);t.rotation.z=Math.PI/2;w.add(t);let h=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.27,12),rim);h.rotation.z=Math.PI/2;w.add(h);visual.add(w);wheels.push(w)}
 const headMat=new THREE.MeshStandardMaterial({color:0xfff3c2,emissive:0xffd36a,emissiveIntensity:0});for(let x of [-.72,.72])box(.42,.2,.08,headMat,x,.45,2.28,visual);const tailMat=new THREE.MeshStandardMaterial({color:0xff2020,emissive:0xff0000,emissiveIntensity:0});for(let x of [-.72,.72])box(.42,.2,.08,tailMat,x,.45,-2.28,visual);
@@ -312,16 +344,78 @@ function sound(freq=100,dur=.12,type='sawtooth',vol=.04){try{audio=audio||new(wi
 let motorOscA=null,motorOscB=null,motorGain=null;let motorVolumeLevel=.7,radioVolumeLevel=.7,startVolumeLevel=.7;function startMotorAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();if(motorOscA)return;motorGain=audio.createGain();motorGain.gain.setValueAtTime(.0001,audio.currentTime);motorGain.gain.linearRampToValueAtTime(.045*motorVolumeLevel,audio.currentTime+.35);const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=420;motorOscA=audio.createOscillator();motorOscB=audio.createOscillator();motorOscA.type='sawtooth';motorOscB.type='triangle';motorOscA.frequency.value=48;motorOscB.frequency.value=96;motorOscA.connect(filter);motorOscB.connect(filter);filter.connect(motorGain);motorGain.connect(audio.destination);motorOscA.start();motorOscB.start();sound(65,.18,'sawtooth',.07*startVolumeLevel);setTimeout(()=>sound(110,.32,'sawtooth',.045*startVolumeLevel),140)}catch(e){console.warn('Motor sesi başlatılamadı',e)}}function stopMotorAudio(){try{if(!motorOscA)return;motorGain.gain.cancelScheduledValues(audio.currentTime);motorGain.gain.setTargetAtTime(.0001,audio.currentTime,.12);motorOscA.stop(audio.currentTime+.5);motorOscB.stop(audio.currentTime+.5);motorOscA=motorOscB=motorGain=null}catch(e){}}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2300)}
 function updateMoney(){ $('money').textContent=money; try{localStorage.setItem('yigitCredits',String(money))}catch(e){} }
-$('nitro').onpointerdown=()=>{if(engine){nitro=true;$('nitro').classList.add('active');sound(180,.25,'sawtooth',.07)}};['pointerup','pointercancel','pointerleave'].forEach(ev=>$('nitro').addEventListener(ev,()=>{nitro=false;$('nitro').classList.remove('active')}));
+let nitroPointerId=null;
+$('nitro').style.touchAction='none';
+$('nitro').addEventListener('pointerdown',e=>{e.preventDefault();if(engine){nitroPointerId=e.pointerId;try{$('nitro').setPointerCapture(e.pointerId)}catch(_){}nitro=true;$('nitro').classList.add('active');sound(180,.25,'sawtooth',.07)}},{passive:false});
+const releaseNitro=e=>{if(e&&nitroPointerId!==null&&e.pointerId!==nitroPointerId)return;nitroPointerId=null;nitro=false;$('nitro').classList.remove('active')};
+window.addEventListener('pointerup',releaseNitro);window.addEventListener('pointercancel',releaseNitro);$('nitro').addEventListener('lostpointercapture',releaseNitro);window.addEventListener('blur',()=>releaseNitro());
+
+
 $('drift').onclick=()=>{drift=!drift;$('drift').textContent='🏁 DRİFT: '+(drift?'Açık':'Kapalı');$('drift').classList.toggle('active',drift)};
 $('rev').onclick=()=>{if(engine){sound(150+Math.min(speed*9,300),.5,'sawtooth',.09);toast('Ara gaz!')}else toast('Önce motoru çalıştır.')};
 $('repair').onclick=()=>{damage=0;$('damageMsg').style.display='none';speed=0;toast('🔧 Araç tamamen tamir edildi!');};
 $('timeMode').onclick=()=>{timeMode=(timeMode+1)%3;const modes=['🌤 Gündüz','☀️ Öğlen','🌙 Gece'],colors=[0x8ec9ef,0xf4c77c,0x08152e];scene.background=adventureBackgroundTexture;scene.fog.color.setHex(colors[timeMode]);sun.intensity=timeMode===2?.22:timeMode===1?2.5:2;scene.children.filter(o=>o.isHemisphereLight).forEach(o=>o.intensity=timeMode===2?.35:2);$('timeMode').textContent=modes[timeMode]};
 
-function press(id,key){let el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;el.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>keys[key]=false))}
+function press(id,key){
+ const el=$(id),activePointers=new Set();
+ const refresh=()=>{keys[key]=activePointers.size>0;el.classList.toggle('active',keys[key]);};
+ const down=e=>{
+  e.preventDefault();
+  if(activePointers.has(e.pointerId))return;
+  activePointers.add(e.pointerId);
+  try{el.setPointerCapture(e.pointerId)}catch(_){}
+  refresh();
+ };
+ const up=e=>{
+  if(!activePointers.has(e.pointerId))return;
+  activePointers.delete(e.pointerId);
+  refresh();
+ };
+ el.addEventListener('pointerdown',down,{passive:false});
+ el.addEventListener('pointerup',up);
+ el.addEventListener('pointercancel',up);
+ el.addEventListener('lostpointercapture',up);
+ window.addEventListener('pointerup',up);
+ window.addEventListener('pointercancel',up);
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+}
 press('gas','gas');press('brake','brake');press('steerL','left');press('steerR','right');
-let steeringMode=localStorage.getItem('yigitSteeringMode')||'buttons';function applySteeringMode(){const wheel=$('steeringWheel'),joy=$('joystick'),buttons=steeringMode==='buttons';$('steerL').style.display=buttons?'':'none';$('steerR').style.display=buttons?'':'none';wheel.style.display=steeringMode==='wheel'?'block':'none';joy.style.display=steeringMode==='joystick'?'block':'none';$('steeringMode').value=steeringMode}function setSteerFromX(x){keys.left=x<-.16;keys.right=x>.16}function bindAnalog(el,mode){let active=false;el.addEventListener('pointerdown',e=>{active=true;el.setPointerCapture(e.pointerId);if(mode==='wheel'){const r=el.getBoundingClientRect();setSteerFromX((e.clientX-(r.left+r.width/2))/(r.width/2))}else moveJoy(e)});el.addEventListener('pointermove',e=>{if(!active)return;if(mode==='wheel'){const r=el.getBoundingClientRect();setSteerFromX((e.clientX-(r.left+r.width/2))/(r.width/2))}else moveJoy(e)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>{active=false;keys.left=keys.right=false;if(mode==='joystick')$('joystickThumb').style.transform='translate(0,0)'}))}function moveJoy(e){const r=$('joystick').getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),x=Math.max(-34,Math.min(34,dx)),y=Math.max(-34,Math.min(34,dy));$('joystickThumb').style.transform=`translate(${x}px,${y}px)`;setSteerFromX(x/34)}bindAnalog($('steeringWheel'),'wheel');bindAnalog($('joystick'),'joystick');applySteeringMode();
-$('menuMinimize').onclick=()=>{$('menu').style.display='none';$('menuRestore').style.display='block'};$('menuRestore').onclick=()=>{$('menu').style.display='grid';$('menuRestore').style.display='none'};$('settingsOpen').onclick=()=>{$('settingsPanel').style.display='flex'};$('settingsClose').onclick=()=>{$('settingsPanel').style.display='none'};function setExtraButtonsHidden(hidden){['menu','extras','wallet','hint','activitiesPanel','radio'].forEach(id=>{const el=$(id);if(el)el.style.display=hidden?'none':''});$('restoreButtons').style.display=hidden?'block':'none';$('settingsPanel').style.display='none';}$('minimizeButtons').onclick=()=>setExtraButtonsHidden(true);$('restoreButtons').onclick=()=>setExtraButtonsHidden(false);$('steeringMode').onchange=e=>{steeringMode=e.target.value;localStorage.setItem('yigitSteeringMode',steeringMode);applySteeringMode()};
+window.addEventListener('blur',()=>{keys.gas=keys.brake=keys.left=keys.right=false;['gas','brake','steerL','steerR'].forEach(id=>$(id).classList.remove('active'));});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.gas=keys.brake=keys.left=keys.right=false;}});
+
+let steeringMode=localStorage.getItem('yigitSteeringMode')||'buttons';let tiltBaseGamma=null,tiltBaseBeta=null,tiltReady=false,tiltPermission=false;
+function tiltOrientation(e){
+ if(steeringMode!=='tilt')return;
+ if(typeof e.gamma!=='number'||typeof e.beta!=='number')return;
+ if(!tiltReady){tiltBaseGamma=e.gamma;tiltBaseBeta=e.beta;tiltReady=true;toast('Telefon eğimi algılandı. Sağa-sola eğerek sür!');}
+ const angle=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0);
+ let delta;
+ if(Math.abs(angle)===90){delta=e.beta-tiltBaseBeta;if(angle===-90||angle===270)delta=-delta;}
+ else{delta=e.gamma-tiltBaseGamma;}
+ const x=THREE.MathUtils.clamp(delta/24,-1,1);
+ setSteerFromX(x);
+}
+async function enableTilt(){
+ if(!('DeviceOrientationEvent' in window)){toast('Bu cihaz hareket sensörünü desteklemiyor.');return;}
+ try{
+  if(typeof DeviceOrientationEvent.requestPermission==='function'){
+   const result=await DeviceOrientationEvent.requestPermission();
+   if(result!=='granted'){toast('Hareket sensörü izni verilmedi.');return;}
+  }
+  tiltPermission=true;tiltReady=false;
+  window.addEventListener('deviceorientation',tiltOrientation,true);
+  toast('Telefonu düz tutup sağa-sola eğerek sür.');
+ }catch(err){toast('Hareket sensörü açılamadı. Tarayıcı iznini kontrol et.');}
+}
+function applySteeringMode(){const wheel=$('steeringWheel'),joy=$('joystick'),buttons=steeringMode==='buttons';$('steerL').style.display=buttons?'':'none';$('steerR').style.display=buttons?'':'none';wheel.style.display=steeringMode==='wheel'?'block':'none';joy.style.display=steeringMode==='joystick'?'block':'none';$('steeringMode').value=steeringMode;if(steeringMode==='tilt'){keys.left=keys.right=false;if(!tiltPermission)enableTilt();else{tiltReady=false;toast('Telefonu düz tut, sonra sağa-sola eğ.');}}else{keys.left=keys.right=false;}}function setSteerFromX(x){keys.left=x<-.16;keys.right=x>.16}function bindAnalog(el,mode){let active=false;el.addEventListener('pointerdown',e=>{active=true;el.setPointerCapture(e.pointerId);if(mode==='wheel'){const r=el.getBoundingClientRect();setSteerFromX((e.clientX-(r.left+r.width/2))/(r.width/2))}else moveJoy(e)});el.addEventListener('pointermove',e=>{if(!active)return;if(mode==='wheel'){const r=el.getBoundingClientRect();setSteerFromX((e.clientX-(r.left+r.width/2))/(r.width/2))}else moveJoy(e)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>{active=false;keys.left=keys.right=false;if(mode==='joystick')$('joystickThumb').style.transform='translate(0,0)'}))}function moveJoy(e){const r=$('joystick').getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),x=Math.max(-34,Math.min(34,dx)),y=Math.max(-34,Math.min(34,dy));$('joystickThumb').style.transform=`translate(${x}px,${y}px)`;setSteerFromX(x/34)}bindAnalog($('steeringWheel'),'wheel');bindAnalog($('joystick'),'joystick');applySteeringMode();
+$('menuMinimize').onclick=()=>{$('menu').style.display='none';$('menuRestore').style.display='block'};$('menuRestore').onclick=()=>{$('menu').style.display='grid';$('menuRestore').style.display='none'};$('settingsOpen').onclick=()=>{$('settingsPanel').style.display='flex'};$('settingsClose').onclick=()=>{$('settingsPanel').style.display='none'};
+$('landscapeMode').onclick=async()=>{
+ try{
+  if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
+  if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');toast('Yatay ekran etkin.');}
+  else{toast('Telefonu yan çevir; kontroller ekrana göre yeniden yerleşir.');}
+ }catch(err){toast('Telefonu yan çevir. Tarayıcı yatay ekran kilidine izin vermeyebilir.');}
+};function setExtraButtonsHidden(hidden){['menu','extras','wallet','hint','activitiesPanel','radio'].forEach(id=>{const el=$(id);if(el)el.style.display=hidden?'none':''});$('restoreButtons').style.display=hidden?'block':'none';$('settingsPanel').style.display='none';}$('minimizeButtons').onclick=()=>setExtraButtonsHidden(true);$('restoreButtons').onclick=()=>setExtraButtonsHidden(false);$('steeringMode').onchange=e=>{steeringMode=e.target.value;localStorage.setItem('yigitSteeringMode',steeringMode);applySteeringMode()};
 function applyGraphics(){const q=Number($('graphicsQuality').value);$('graphicsValue').textContent=q;renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.shadowMap.enabled=q>=25;renderer.shadowMap.type=q>=75?THREE.PCFSoftShadowMap:THREE.BasicShadowMap;renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=Number($('brightness').value)/100}
 $('graphicsQuality').oninput=applyGraphics;$('brightness').oninput=()=>{$('brightnessValue').textContent=$('brightness').value;applyGraphics()};
 $('motorVolume').oninput=()=>{motorVolumeLevel=Number($('motorVolume').value)/100;$('motorVolumeValue').textContent=$('motorVolume').value;if(motorGain&&audio)motorGain.gain.setTargetAtTime(.045*motorVolumeLevel,audio.currentTime,.05)};
@@ -329,11 +423,46 @@ $('radioVolume').oninput=()=>{radioVolumeLevel=Number($('radioVolume').value)/10
 $('startVolume').oninput=()=>{$('startVolumeValue').textContent=$('startVolume').value;startVolumeLevel=Number($('startVolume').value)/100};applyGraphics();
 
 $('money').textContent=money;$('modal').style.display='none';$('start').onclick=()=>{$('modal').style.display='none';$('garageScreen').classList.add('open');requestAnimationFrame(()=>{initGarage3D();if(garageResize)garageResize()});sound(520,.16,'sine')};$('closeHelp').onclick=()=>toast('Önce motoru çalıştır, sonra gaz ve yön tuşlarını kullan.');
-$('engine').onclick=()=>{const start=!engine;engine=start;$('engine').textContent=start?'⏻ Motoru durdur':'🔑 Arabayı çalıştır';$('engineState').textContent=start?'Motor çalışıyor':'Motor kapalı';if(start){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const ready=audio.state==='suspended'?audio.resume():Promise.resolve();ready.then(()=>{if(engine&&!motorOscA)startMotorAudio()}).catch(()=>{if(engine&&!motorOscA)startMotorAudio()})}catch(e){startMotorAudio()}}else{speed=0;stopMotorAudio();sound(55,.3)}};
+$('engine').onclick=()=>{const start=!engine;engine=start;$('engine').textContent=start?'⏻ Motoru durdur':'🔑 Arabayı çalıştır';$('engineState').textContent=start?'Motor çalışıyor':'Motor kapalı';if(start){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const ready=audio.state==='suspended'?audio.resume():Promise.resolve();ready.then(()=>{if(engine&&!motorOscA)startMotorAudio()}).catch(()=>{if(engine&&!motorOscA)startMotorAudio()})}catch(e){startMotorAudio()}}else{speed=0;nitro=false;$('nitro').classList.remove('active');stopMotorAudio();sound(55,.3)}};
 $('camera').onclick=()=>{camMode=(camMode+1)%3;$('camera').textContent=['📷 Kamera: Dış','📷 Kamera: İç','📷 Kamera: Tampon'][camMode];const presets=[[0,7,-11],[0,2.0,-.5],[0,1.4,3.2]][camMode];camera.position.set(car.position.x+presets[0],car.position.y+presets[1],car.position.z+presets[2]);driveOrbit.target.set(car.position.x,car.position.y+1,car.position.z);driveOrbit.update()};
 $('fly').onclick=()=>{fly=!fly;$('fly').classList.toggle('active',fly);$('fly').textContent='🪽 Uçma modu: '+(fly?'Açık':'Kapalı')};$('flip').onclick=()=>{if(fly)airFlip+=Math.PI*2;else toast('Takla için önce uçuş modunu aç.')};
 function setSignal(n){signal=signal===n?0:n;hazard=false;blink=0} $('leftSignal').onclick=()=>setSignal(1);$('rightSignal').onclick=()=>setSignal(-1);$('hazard').onclick=()=>{hazard=!hazard;signal=0};
-$('horn').onpointerdown=()=>{sound(430,.35,'square',.08);setTimeout(()=>sound(350,.25,'square',.06),110)};
+
+let hornNodes=null;
+function startCarHorn(){
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume();
+  if(hornNodes)return;
+  const master=audio.createGain(),filter=audio.createBiquadFilter();
+  filter.type='lowpass';filter.frequency.value=1850;filter.Q.value=.7;
+  master.gain.setValueAtTime(.0001,audio.currentTime);
+  master.gain.exponentialRampToValueAtTime(.19,audio.currentTime+.035);
+  filter.connect(master);master.connect(audio.destination);
+  const oscs=[];
+  // Common dual-tone automotive horn character, with harmonics for a fuller, brassy sound.
+  [[410,'sawtooth',.58],[510,'sawtooth',.52],[820,'triangle',.10],[1020,'triangle',.08]].forEach(([hz,type,level])=>{
+   const o=audio.createOscillator(),g=audio.createGain();
+   o.type=type;o.frequency.value=hz;g.gain.value=level;
+   o.connect(g);g.connect(filter);o.start();oscs.push(o,g);
+  });
+  hornNodes={master,oscs};
+ }catch(e){}
+}
+function stopCarHorn(){
+ if(!hornNodes||!audio)return;
+ const h=hornNodes;hornNodes=null;
+ try{
+  h.master.gain.cancelScheduledValues(audio.currentTime);
+  h.master.gain.setTargetAtTime(.0001,audio.currentTime,.045);
+  h.oscs.filter((n,i)=>i%2===0).forEach(o=>{try{o.stop(audio.currentTime+.22)}catch(e){}});
+  setTimeout(()=>{try{h.master.disconnect()}catch(e){}},300);
+ }catch(e){}
+}
+const hornButton=$('horn');
+hornButton.onpointerdown=e=>{e.preventDefault();try{hornButton.setPointerCapture(e.pointerId)}catch(_){}startCarHorn()};
+['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(ev=>hornButton.addEventListener(ev,stopCarHorn));
+
 $('radioToggle').onclick=()=>{const open=$('radio').style.display!=='block';$('radio').style.display=open?'block':'none';if(!open)stopRadio()};
 let radioTimer=null,radioStep=0,radioChannel=0,radioGain=null;
 const radioNotes=[[262,330,392,330,294,349,440,349],[196,247,294,247,220,262,330,262],[330,392,494,392,349,440,523,440],[220,277,330,277,247,311,370,311],[294,370,440,370,262,330,392,330]];
@@ -496,7 +625,13 @@ function applyCollision(kind='engel'){
  if(damage>=100){speed=0;toast('Araç ağır hasarlı! Tamir düğmesini kullan.');}
  else toast('Çarpışma! Araç '+gained+'% hasar aldı.');
 }
-function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(engine){if(keys.gas)speed=Math.min(speed+(nitro?95:fly?23:13+engineUpgrade*2)*dt,fly?65:nitro?115:42+engineUpgrade*5);else speed*=Math.pow(.985,dt*60)}else speed=0;if(keys.brake)speed=Math.max(0,speed-28*dt);let si=(keys.left?1:0)-(keys.right?1:0);steer=THREE.MathUtils.lerp(steer,si,.13);if(engine){car.rotation.y+=steer*speed*(drift?.00155:.00095);const moveX=Math.sin(car.rotation.y)*speed*dt*(drift?.29:.22),moveZ=Math.cos(car.rotation.y)*speed*dt*(drift?.29:.22);
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(engine){
+ const normalMax=fly?65:48+engineUpgrade*5;
+ if(keys.brake){speed=Math.max(0,speed-(fly?42:58)*dt);}
+ else if(keys.gas){const accel=nitro?125:fly?30:52+engineUpgrade*3;speed=Math.min(speed+accel*dt,nitro&&!fly?125:normalMax);}
+ else if(nitro&&speed>0){speed=Math.min(speed+125*dt,fly?95:125);}
+ else{speed*=Math.pow(.996,dt*60);}
+}else speed=0;let si=(keys.left?1:0)-(keys.right?1:0);steer=THREE.MathUtils.lerp(steer,si,.13);if(engine){car.rotation.y+=steer*speed*(drift?.00155:.00095);const moveX=Math.sin(car.rotation.y)*speed*dt*(drift?.29:.22),moveZ=Math.cos(car.rotation.y)*speed*dt*(drift?.29:.22);
 if(inBackrooms&&!fly){
  const nx=car.position.x+moveX-500,nz=car.position.z+moveZ,rad=1.45;
  const blocked=backroomsWallRects.some(w=>nx+rad>w.minX&&nx-rad<w.maxX&&nz+rad>w.minZ&&nz-rad<w.maxZ);
