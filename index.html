@@ -314,7 +314,7 @@ box(105,.08,65,concrete,-145,.02,-105);box(14,.1,190,road,-145,.08,-105);for(let
 const car=new THREE.Group();scene.add(car);car.position.set(0,.55,0);const visual=new THREE.Group();car.add(visual);
 let inBackrooms=false,cityReturnPosition=new THREE.Vector3(0,.55,0),cityReturnRotation=0;function enterBackrooms(){if(inBackrooms)return;cityReturnPosition.copy(car.position);cityReturnRotation=car.rotation.y;inBackrooms=true;scene.background=new THREE.Color(0x93864b);scene.fog=new THREE.Fog(0x93864b,55,185);backroomsGroup.visible=true;nightSky.visible=false;streetLampGroup.visible=false;cityHemi.intensity=.72;sun.visible=false;backroomsAmbient.visible=true;backroomsPointLights.forEach(light=>light.visible=true);raceGroup.visible=false;raceActive=false;speed=0;car.position.set(500+backroomsSpawn.x,.55,backroomsSpawn.z);car.rotation.y=0;driveOrbit.enabled=true;cameraFollowReady=false;driveOrbit.target.set(car.position.x,car.position.y+1.35,car.position.z);camera.position.set(car.position.x,car.position.y+4.2,car.position.z-6.2);driveOrbit.update();$('backroomsEnter').style.display='none';$('backroomsExit').style.display='block';$('engineState').textContent='Backrooms';sound(92,1.9,'sine',.12);sound(58,2.1,'triangle',.045);toast('Büyük Backrooms labirentine girdin. Keşfet!');}function exitBackrooms(){if(!inBackrooms)return;inBackrooms=false;scene.background=citySceneBackground;scene.fog=citySceneFog;streetLampGroup.visible=true;applySkyAndLighting();cameraFollowReady=false;backroomsAmbient.visible=false;backroomsPointLights.forEach(light=>light.visible=false);speed=0;car.position.copy(cityReturnPosition);car.rotation.y=cityReturnRotation;driveOrbit.target.set(car.position.x,car.position.y+1,car.position.z);camera.position.set(car.position.x,car.position.y+7,car.position.z-11);driveOrbit.update();$('backroomsEnter').style.display='';$('backroomsExit').style.display='none';$('engineState').textContent=engine?'Motor açık':'Motor kapalı';toast('Şehre geri döndün.')}$('backroomsEnter').onclick=()=>{if(roomId&&socket?.connected)requestRoomTravel('backrooms');else enterBackrooms()};$('backroomsExit').onclick=()=>{if(roomId&&socket?.connected)requestRoomTravel('city');else exitBackrooms()};
 const fallbackBody=box(2.2,.65,4.5,mat(0x0878e8,.28,.55),0,.35,0,visual);box(1.65,.8,2.2,glass,0,1.02,-.25,visual);box(1.8,.12,1.8,mat(0x0756a8,.3,.5),0,1.48,-.25,visual);
-const wheelMat=mat(0x101317,.95),rim=mat(0xc2cbd3,.28,.85),wheels=[];for(const x of [-1.2,1.2])for(const z of [-1.42,1.42]){let w=new THREE.Group();w.position.set(x,.08,z);let t=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.25,18),wheelMat);t.rotation.z=Math.PI/2;w.add(t);let h=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.27,12),rim);h.rotation.z=Math.PI/2;w.add(h);visual.add(w);wheels.push(w)}
+const wheelMat=mat(0x101317,.95),rim=mat(0xc2cbd3,.28,.85),wheels=[];for(const x of [-1.2,1.2])for(const z of [-1.42,1.42]){let w=new THREE.Group();w.position.set(x,.08,z);w.userData.isFront=z>0;w.rotation.order='YXZ';let roll=new THREE.Group();w.add(roll);w.userData.roll=roll;let t=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.25,18),wheelMat);t.rotation.z=Math.PI/2;roll.add(t);let h=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.27,12),rim);h.rotation.z=Math.PI/2;roll.add(h);visual.add(w);wheels.push(w)}
 const headMat=new THREE.MeshStandardMaterial({color:0xfff3c2,emissive:0xffd36a,emissiveIntensity:0});for(let x of [-.72,.72])box(.42,.2,.08,headMat,x,.45,2.28,visual);const tailMat=new THREE.MeshStandardMaterial({color:0xff2020,emissive:0xff0000,emissiveIntensity:0});for(let x of [-.72,.72])box(.42,.2,.08,tailMat,x,.45,-2.28,visual);
 // Amber indicator lamps are separate from the imported body so they remain visible on every car.
 const indicatorMats=[];
@@ -325,8 +325,7 @@ for(const x of [-1.13,1.13])for(const z of [-2.12,2.12]){
 }
 
 const modelWheelParts=[];
-// Each imported wheel gets its own pivot at its original position. This avoids
-// steering arbitrary mesh indices and keeps rear wheels pointed straight.
+// Separate steering and rolling pivots keep the front wheels aligned and prevent wobble.
 const modelWheelPivots=[];
 function prepareModelWheelPivots(root){
  modelWheelParts.length=0;modelWheelPivots.length=0;
@@ -341,10 +340,11 @@ function prepareModelWheelPivots(root){
  const zs=found.map(x=>x.localZ).sort((a,b)=>a-b);const mid=(zs[0]+zs[zs.length-1])/2;
  found.forEach(({mesh,localZ})=>{
   const parent=mesh.parent;if(!parent)return;
-  const pivot=new THREE.Group();pivot.rotation.order='YXZ';pivot.position.copy(mesh.position);
-  parent.add(pivot);mesh.position.set(0,0,0);pivot.add(mesh);
-  const front=localZ>=mid;
-  modelWheelPivots.push({pivot,mesh,front,baseY:pivot.rotation.y});modelWheelParts.push(mesh);
+  const steerPivot=new THREE.Group();steerPivot.rotation.order='YXZ';steerPivot.position.copy(mesh.position);
+  parent.add(steerPivot);mesh.position.set(0,0,0);
+  const rollPivot=new THREE.Group();rollPivot.rotation.order='XYZ';steerPivot.add(rollPivot);rollPivot.add(mesh);
+  const front=localZ>mid;
+  modelWheelPivots.push({steerPivot,rollPivot,mesh,front});modelWheelParts.push(mesh);
  });
 }
 
@@ -898,7 +898,7 @@ const stationButton=$('fuelStationBuild');if(stationButton)stationButton.onclick
 const refillButton=$('fuelRefill');if(refillButton)refillButton.onclick=()=>{if(!v14StationPos||car.position.distanceTo(v14StationPos)>8){toast('⛽ Önce benzin istasyonuna yaklaş.');return;}if(v14Fuel>=99){toast('Benzin deposu zaten dolu.');return;}if(money<50){toast('Benzin için 50 kredi gerekiyor.');return;}money-=50;v14Fuel=100;updateMoney();v14Status();toast('⛽ Depo dolduruldu!');};
 const policeButton=$('policeToggle');if(policeButton)policeButton.onclick=()=>{if(v14Police){v14Police=false;v14PoliceGroup&&(v14PoliceGroup.visible=false);policeButton.textContent='🚓 Polis takibi: Başlat';toast('🚓 Aktif polis takibi durduruldu. Devriye polisleri şehirde kalır.');}else{v14StartChase('🚨 Polis takibi başladı! Polis arkandan geliyor.');}};
 let v14BodyKit=null,v14RimStyle=0,v14RimColorIndex=0;const v14RimColors=[0xc2cbd3,0x111820,0xd4af37,0x168cff,0xe53935];
-function applyRimStyle(){const col=v14RimColors[v14RimColorIndex%v14RimColors.length];wheels.forEach(w=>{w.children.forEach((m,i)=>{if(i===1&&m.material&&m.material.color){m.material.color.setHex(col);m.material.metalness=.88;m.material.roughness=.2;}})});modelWheelParts.forEach(w=>w.traverse(o=>{if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.color&&/rim|wheel|jant|alloy/.test(((o.name||'')+' '+(m.name||'')).toLowerCase()))m.color.setHex(col)})}}));}
+function applyRimStyle(){const col=v14RimColors[v14RimColorIndex%v14RimColors.length];wheels.forEach(w=>{(w.userData.roll||w).children.forEach((m,i)=>{if(i===1&&m.material&&m.material.color){m.material.color.setHex(col);m.material.metalness=.88;m.material.roughness=.2;}})});modelWheelParts.forEach(w=>w.traverse(o=>{if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.color&&/rim|wheel|jant|alloy/.test(((o.name||'')+' '+(m.name||'')).toLowerCase()))m.color.setHex(col)})}}));}
 function toggleBodyKit(){if(v14BodyKit){car.remove(v14BodyKit);v14BodyKit=null;toast('Body kit çıkarıldı.');return;}v14BodyKit=new THREE.Group();const kitMat=new THREE.MeshStandardMaterial({color:0x101820,metalness:.55,roughness:.28});const front=new THREE.Mesh(new THREE.BoxGeometry(2.35,.14,.48),kitMat);front.position.set(0,.18,2.15);v14BodyKit.add(front);for(const x of [-1.13,1.13]){const skirt=new THREE.Mesh(new THREE.BoxGeometry(.16,.22,2.55),kitMat);skirt.position.set(x,.12,0);v14BodyKit.add(skirt);const diffuser=new THREE.Mesh(new THREE.BoxGeometry(.42,.16,.5),kitMat);diffuser.position.set(x*.72,.2,-2.16);v14BodyKit.add(diffuser);}car.add(v14BodyKit);toast('🏁 Sportif body kit takıldı!');}
 const rimUpgradeBtn=$('rimUpgrade');if(rimUpgradeBtn)rimUpgradeBtn.onclick=()=>{v14RimStyle=(v14RimStyle+1)%3;const patterns=[0xc2cbd3,0x202a35,0xd4af37];v14RimColorIndex=v14RimStyle;applyRimStyle();toast(['Klasik alaşım jant','Siyah spor jant','Altın performans jant'][v14RimStyle]+' takıldı.');};
 const rimColorBtn=$('rimColor');if(rimColorBtn)rimColorBtn.onclick=()=>{v14RimColorIndex=(v14RimColorIndex+1)%v14RimColors.length;applyRimStyle();toast('Jant rengi değiştirildi.');};
@@ -926,9 +926,10 @@ if(inBackrooms){
  if(!hit){car.position.x=nx;car.position.z=nz;}
  else{applyCollision(hit.kind||'engel');}
 }}
-if(fly){const climb=keys.flyUp?1:keys.flyDown?-1:0;car.position.y=THREE.MathUtils.clamp(car.position.y+climb*dt*12,1.2,120);if(!climb)car.position.y=THREE.MathUtils.lerp(car.position.y,Math.max(3.3,car.position.y),.01);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-steer*.28,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,keys.gas?-.12:0,.04)}else{car.position.y=THREE.MathUtils.lerp(car.position.y,.55,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,0,.08);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,0,.08)}car.rotation.z+=airFlip*.018;airFlip*=.94;const wheelRoll=speed*dt*1.35;
-wheels.forEach((w,i)=>{w.rotation.order='YXZ';w.rotation.x-=wheelRoll;w.rotation.y=THREE.MathUtils.lerp(w.rotation.y,(i%2===1?steer*.42:0),Math.min(1,dt*12));});
-modelWheelPivots.forEach(({pivot,front})=>{pivot.rotation.x-=wheelRoll;pivot.rotation.y=THREE.MathUtils.lerp(pivot.rotation.y,front?steer*.42:0,Math.min(1,dt*12));});blink+=dt;const indicatorOn=(signal!==0||hazard)&&Math.floor(blink*2.2)%2===0;
+if(fly){const climb=keys.flyUp?1:keys.flyDown?-1:0;car.position.y=THREE.MathUtils.clamp(car.position.y+climb*dt*12,1.2,120);if(!climb)car.position.y=THREE.MathUtils.lerp(car.position.y,Math.max(3.3,car.position.y),.01);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-steer*.28,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,keys.gas?-.12:0,.04)}else{car.position.y=THREE.MathUtils.lerp(car.position.y,.55,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,0,.08);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,0,.08)}car.rotation.z+=airFlip*.018;airFlip*=.94;const wheelRoll=speed*dt*1.65;
+// All wheels spin independently; only the front axle steers.
+wheels.forEach(w=>{if(w.userData.roll)w.userData.roll.rotation.x-=wheelRoll;w.rotation.y=THREE.MathUtils.lerp(w.rotation.y,w.userData.isFront?steer*.42:0,Math.min(1,dt*14));});
+modelWheelPivots.forEach(({steerPivot,rollPivot,front})=>{rollPivot.rotation.x-=wheelRoll;steerPivot.rotation.y=THREE.MathUtils.lerp(steerPivot.rotation.y,front?steer*.42:0,Math.min(1,dt*14));});blink+=dt;const indicatorOn=(signal!==0||hazard)&&Math.floor(blink*2.2)%2===0;
 indicatorMats.forEach(o=>{const active=hazard||signal===o.side;o.mat.emissiveIntensity=active&&indicatorOn?2.8:0;o.mat.color.setHex(active&&indicatorOn?0xffb326:0x5b3712)});
 const blinkPhase=Math.floor(blink*2.2);if((signal!==0||hazard)&&blinkPhase!==lastIndicatorPhase){sound(1050,.055,'square',.018);lastIndicatorPhase=blinkPhase}else if(signal===0&&!hazard)lastIndicatorPhase=-1;
 const trafficTime=(performance.now()/1000);trafficLights.forEach(t=>{const phase=(trafficTime+t.offset)%18;const active=phase<8?0:phase<9.5?1:2;t.bulbs.forEach((m,i)=>m.emissiveIntensity=i===active?2.4:.06)});
