@@ -59,24 +59,37 @@
  #extras{bottom:46px}
 }
 </style></head><body>
-<div id="game"></div><div id="top"><div id="brand" class="panel">🚘 YİĞİT ŞEHİR SÜRÜŞÜ</div><div id="stats" class="panel"><b id="speed">0</b> km/sa<br><small id="engineState">Motor kapalı</small><br><small id="netState">Çevrim dışı</small></div></div>
+<div id="game"></div><div id="weatherHaze" aria-hidden="true" style="position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(225,238,246,.40),rgba(205,220,230,.18));transition:opacity .35s"></div><div id="top"><div id="brand" class="panel">🚘 YİĞİT ŞEHİR SÜRÜŞÜ · v1.4.0</div><div id="stats" class="panel"><b id="speed">0</b> km/sa<br><small id="engineState">Motor kapalı</small><br><small id="netState">Çevrim dışı</small><br><small id="fuelHud">⛽ Yakıt %100</small></div></div>
 <div id="menu" class="panel"><button id="engine">🔑 Arabayı çalıştır</button><button id="camera" class="secondary">📷 Kamera: Dış</button><button id="fly" class="secondary">🪽 Uçma modu: Kapalı</button><button id="flip" class="secondary">↻ Havada takla</button><button id="leftSignal" class="secondary">⬅ Sol sinyal</button><button id="rightSignal" class="secondary">Sağ sinyal ➡</button><button id="hazard" class="secondary">⚠ Dörtlüler</button><button id="horn" class="secondary">📣 Korna</button><button id="radioToggle" class="secondary">♫ Radyo</button><button id="garage" class="secondary">🚗 Garaj / Araç seç</button><button id="room" class="secondary">🌐 Çevrim içi oda</button><button id="activitiesOpen" class="secondary">🎮 Etkinlikler</button><button id="backroomsEnter" class="secondary">🟨 BACKROOMS'A GİR</button><button id="backroomsExit" class="secondary" style="display:none">🌆 ŞEHRE GERİ DÖN</button><button id="settingsOpen" class="secondary">⚙️ Ayarlar</button><button id="menuMinimize" class="secondary" style="width:100%;margin-top:4px">⬇️ MENÜYÜ KÜÇÜLT</button></div>
 
 <div id="activitiesPanel" class="panel" style="position:fixed;left:9px;bottom:86px;z-index:10;width:min(290px,78vw);max-height:62vh;overflow:auto;padding:12px;display:none">
  <div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 OYUN ETKİNLİKLERİ</b><button id="activitiesClose" class="secondary">✕</button></div>
- <p style="font-size:11px;color:#c5d7e9;margin:7px 0">Şehirde gez, görevleri tamamla, ödül kazan ve aracını geliştir.</p>
+ <p style="font-size:11px;color:#c5d7e9;margin:7px 0">Hava, polis, yakıt istasyonu ve araç modifiyesini buradan yönet.</p>
  <button id="freeDrive" style="width:100%;margin:3px 0">🌆 Serbest şehir sürüşü</button>
  <button id="singleRace" style="width:100%;margin:3px 0">🏁 Tek kişilik pist yarışı</button>
  <button id="parkingTask" style="width:100%;margin:3px 0">🅿️ Park etme görevi</button>
  <button id="paintCar" style="width:100%;margin:3px 0">🎨 Araba rengini değiştir</button>
  <button id="upgradeCar" style="width:100%;margin:3px 0">🛠️ Motor geliştirme · 100 kredi</button>
+ <button id="weatherCycle" style="width:100%;margin:3px 0">🌦️ Hava durumu: Açık</button>
+ <label for="fogRange" style="display:block;font-size:11px;margin:5px 0;color:#d8e8f7">🌫️ Sis yoğunluğu / görüş mesafesi</label><input id="fogRange" type="range" min="0" max="100" value="55" style="width:100%">
+ <button id="policeToggle" style="width:100%;margin:3px 0">🚓 Polis takibi: Başlat</button>
+ <button id="fuelStationBuild" style="width:100%;margin:3px 0">⛽ Benzin istasyonu kur</button>
+ <button id="fuelRefill" style="width:100%;margin:3px 0">⛽ Yakıt doldur · 50 kredi</button>
+ <button id="spoilerInstall" style="width:100%;margin:3px 0">🏎️ Spoiler tak</button>
+ <button id="rimUpgrade" style="width:100%;margin:3px 0">🛞 Jant tasarımını değiştir</button>
+ <button id="bodyKitInstall" style="width:100%;margin:3px 0">🏁 Body kit tak / çıkar</button>
+ <button id="rimColor" style="width:100%;margin:3px 0">✨ Jant rengini değiştir</button>
+ <button id="customizePaint" style="width:100%;margin:3px 0">🎨 Araç rengini değiştir</button>
+ <button id="multiplayerRace" style="width:100%;margin:3px 0">🏁 Oda yarışı daveti</button>
+ <div id="v14Status" style="font-size:11px;color:#9fd8ff;margin-top:7px">Yakıt: %100 · Hava: Açık</div>
  <div id="activityStatus" style="font-size:11px;color:#9fd8ff;margin-top:8px">Görev seçerek başla.</div>
  <div style="font-size:11px;color:#c5d7e9;margin-top:8px">Kupa: <b id="trophyCount">0</b> · Şehir puanı: <b id="cityPoints">0</b></div>
 </div>
 
 <button id="menuRestore" style="display:none;position:fixed;left:9px;top:69px;z-index:11;padding:10px 13px">⬆️ TUŞLARI GÖSTER</button>
-<div id="wallet" class="panel">🪙 <span id="money">0</span> kredi</div><div id="extras"><button id="nitro">⚡ NİTRO</button><button id="drift" class="secondary">🏁 DRİFT: Kapalı</button><button id="rev" class="secondary">🔊 ARA GAZ</button><button id="repair" class="secondary">🔧 TAMİR</button><button id="race" class="secondary">🏆 YARIŞ PİSTİ</button><button id="timeMode" class="secondary">🌤 Gündüz</button><button id="checkpointStart" class="secondary">⭕ KONTROL NOKTASI PARKURU</button></div><div id="raceBanner"></div><div id="damageMsg"></div><div id="radio" class="panel"><b>RADYO · 5 kanal</b><div id="tracks"></div><small>Özgün demo sesleri</small></div>
+<div id="wallet" class="panel">🪙 <span id="money">0</span> kredi</div><div id="extras"><button id="nitro">⚡ NİTRO</button><button id="drift" class="secondary">🏁 DRİFT: Kapalı</button><button id="rev" class="secondary">🔊 ARA GAZ</button><button id="repair" class="secondary">🔧 TAMİR</button><button id="race" class="secondary">🏆 YARIŞ PİSTİ</button><button id="timeMode" class="secondary">🌤 Gündüz</button><button id="weatherQuick" class="secondary">🌦️ HAVA: AÇIK</button><button id="checkpointStart" class="secondary">⭕ KONTROL NOKTASI PARKURU</button></div><div id="raceBanner"></div><div id="damageMsg"></div><div id="radio" class="panel"><b>RADYO · 5 kanal</b><div id="tracks"></div><small>Özgün demo sesleri</small></div>
 <div id="travelVote"><div class="box panel"><h2>🟨 BACKROOMS DAVETİ</h2><p id="travelVoteText">Bir oyuncu sizi Backrooms’a davet ediyor. Birlikte gitmek istiyor musunuz?</p><div class="voteActions"><button id="travelVoteYes">✓ EVET</button><button id="travelVoteNo" class="secondary">✕ HAYIR</button></div></div></div>
+<div id="cockpitHUD" style="display:none;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;width:min(420px,92vw);padding:9px 14px;border-radius:18px;background:linear-gradient(180deg,#101923ee,#05090fee);border:2px solid #6d879d;box-shadow:0 0 18px #000a;color:#e8f6ff;text-align:center;pointer-events:none"><div style="display:flex;justify-content:space-around;align-items:center;gap:12px"><div><div style="font-size:9px;color:#a9c8df">HIZ</div><b id="dashSpeed" style="font-size:27px;font-variant-numeric:tabular-nums">0</b><small> km/sa</small></div><div style="width:105px;height:58px;position:relative;border:2px solid #91a9ba;border-radius:55px 55px 12px 12px;background:radial-gradient(ellipse at bottom,#182b3d,#05090e);overflow:hidden"><div style="font-size:9px;color:#9fc7e5;margin-top:6px">DEVİR ×1000</div><div id="rpmNeedle" style="position:absolute;left:50%;bottom:8px;width:3px;height:30px;background:#ff5b45;transform-origin:50% 100%;transform:translateX(-50%) rotate(-65deg);border-radius:3px"></div><div style="position:absolute;bottom:3px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#dcefff"></div></div><div><div style="font-size:9px;color:#a9c8df">YAKIT</div><b id="dashFuel" style="font-size:22px">100%</b><div style="font-size:9px;color:#9fc7e5">MOTOR</div><b id="dashGear">P</b></div></div><div style="margin-top:7px;display:flex;justify-content:center;gap:20px;align-items:center"><div id="dashSteering" style="font-size:34px;line-height:34px;transform:rotate(0deg)">◎</div><small style="color:#b9cde0">DİREKSİYON</small><small id="dashStatus" style="color:#8ee6ff">HAZIR</small></div></div>
 <div id="controls"><div class="cluster"><button class="pad" id="steerL">◀</button><button class="pad" id="steerR">▶</button></div><div class="cluster pedals"><button class="pedal" id="brake">FREN</button><button class="pedal" id="gas">GAZ</button></div></div><div id="hint" class="panel">Gaz: hızlan · Fren: yavaşla · Sol/sağ: yön ver</div><div id="toast" class="panel"></div>
 <div id="modal"><div class="box panel"><h1>Yiğit Şehir Sürüşü</h1><b>3D şehir sürüşü · Bugatti Chiron</b><p>Bugatti Chiron ve kendi 3D GLB araç modellerini garajda kullanabilirsin. Çevrim içi oyun için aşağıdaki Render sunucusunu kurup aynı adresi kullanın.</p><div class="actions"><button id="start">▶ Sürüşe başla</button><button id="closeHelp" class="secondary">Kontrolleri göster</button></div></div></div>
 <div id="garageScreen">
@@ -94,10 +107,11 @@
 <hr style="border-color:#ffffff33;margin:16px 0"><h3 style="margin:0 0 8px">🔊 SES AYARLARI</h3>
 <label style="display:block;margin:10px 0 5px">Motor sesi: <b id="motorVolumeValue">70</b>%</label><input id="motorVolume" type="range" min="0" max="100" value="70" style="width:100%;accent-color:#168cff">
 <label style="display:block;margin:10px 0 5px">Radyo / şarkı sesi: <b id="radioVolumeValue">70</b>%</label><input id="radioVolume" type="range" min="0" max="100" value="70" style="width:100%;accent-color:#168cff">
-<label style="display:block;margin:10px 0 5px">Çalıştırma sesi: <b id="startVolumeValue">70</b>%</label><input id="startVolume" type="range" min="0" max="100" value="70" style="width:100%;accent-color:#168cff"><label style="display:block;margin:14px 0 5px">Direksiyon kontrolü</label><select id="steeringMode" style="width:100%;padding:11px;border-radius:9px;background:#10243a;color:white"><option value="buttons">Sağ / sol tuşları</option><option value="wheel">Direksiyon</option><option value="joystick">Joystick</option><option value="tilt">📱 Telefonu sağa-sola eğ</option><option value="keyboard">⌨️ Klavye (PC)</option><option value="gamepad">🎮 Oyun konsolu (Gamepad)</option></select><button id="landscapeMode" class="secondary" style="width:100%;margin-top:9px">📱 YATAY EKRANA GEÇ</button><p style="font-size:11px;color:#c5d7e9;margin:6px 0">Eğim kontrolü için telefonun hareket sensörüne izin ver.</p><hr style="border-color:#ffffff33;margin:16px 0"><h3 style="margin:0 0 8px">HAKKINDA</h3><p style="margin:5px 0">Sürüm: 1.3.1</p><p style="margin:5px 0">Yapımcı: Yiğit Simülasyon</p><p style="text-align:center;font-weight:900;margin:18px 0 4px">Yiğit Simülasyon</p><button id="minimizeButtons" class="secondary" style="width:100%;margin-top:10px">⬇️ TUŞLARI KÜÇÜLT</button><button id="settingsClose" style="width:100%;margin-top:10px">KAPAT</button></div></div>
+<label style="display:block;margin:10px 0 5px">Çalıştırma sesi: <b id="startVolumeValue">70</b>%</label><input id="startVolume" type="range" min="0" max="100" value="70" style="width:100%;accent-color:#168cff"><label style="display:block;margin:14px 0 5px">Direksiyon kontrolü</label><select id="steeringMode" style="width:100%;padding:11px;border-radius:9px;background:#10243a;color:white"><option value="buttons">Sağ / sol tuşları</option><option value="wheel">Direksiyon</option><option value="joystick">Joystick</option><option value="tilt">📱 Telefonu sağa-sola eğ</option><option value="keyboard">⌨️ Klavye (PC)</option><option value="gamepad">🎮 Oyun konsolu (Gamepad)</option></select><button id="landscapeMode" class="secondary" style="width:100%;margin-top:9px">📱 YATAY EKRANA GEÇ</button><p style="font-size:11px;color:#c5d7e9;margin:6px 0">Eğim kontrolü için telefonun hareket sensörüne izin ver.</p><hr style="border-color:#ffffff33;margin:16px 0"><h3 style="margin:0 0 8px">HAKKINDA</h3><p style="margin:5px 0">Sürüm: 1.4.0</p><p style="margin:5px 0">Yapımcı: Yiğit Simülasyon</p><p style="text-align:center;font-weight:900;margin:18px 0 4px">Yiğit Simülasyon</p><button id="minimizeButtons" class="secondary" style="width:100%;margin-top:10px">⬇️ TUŞLARI KÜÇÜLT</button><button id="settingsClose" style="width:100%;margin-top:10px">KAPAT</button></div></div>
 <button id="restoreButtons" style="display:none;position:fixed;right:10px;top:10px;z-index:20;padding:11px 14px">⬆️ TUŞLARI GETİR</button>
 <div id="flightControls" style="display:none;position:fixed;right:12px;bottom:165px;z-index:5;gap:8px;flex-direction:column"><button id="flyUp" class="pad" aria-label="Yüksel">⬆</button><button id="flyDown" class="pad" aria-label="Alçal">⬇</button></div><div id="steeringWheel" style="display:none;position:fixed;left:50%;bottom:82px;transform:translateX(-50%);z-index:4;width:104px;height:104px;border:8px solid #d7e6f4;border-radius:50%;background:#102b48cc;color:white;font-size:48px;touch-action:none;user-select:none">◉</div><div id="joystick" style="display:none;position:fixed;left:18px;bottom:82px;z-index:4;width:112px;height:112px;border:2px solid #b9d7ef88;border-radius:50%;background:#102b4888;touch-action:none"><div id="joystickThumb" style="position:absolute;left:34px;top:34px;width:40px;height:40px;border-radius:50%;background:#d8edff;border:2px solid #168cff"></div></div>
 <div id="onlinePanel"><div class="box panel"><h3 style="margin:0;text-align:center">🌐 ÇEVRİM İÇİ ODA</h3><div class="cols"><div><button id="createRoom" style="width:100%;height:70px">＋ ODA OLUŞTUR</button><small>6 haneli kod üret</small></div><div><button id="showJoin" class="secondary" style="width:100%;height:70px">⇥ ODAYA KATIL</button><small>Mevcut oda kodunu gir</small></div></div><div id="roomCodeWrap" style="display:none"><small>ARKADAŞINLA PAYLAŞ</small><div id="roomCode">------</div></div><div id="joinWrap" style="display:none"><input id="joinCode" inputmode="numeric" maxlength="6" placeholder="6 HANELİ KOD"><button id="joinRoom" style="width:100%;margin-top:8px">Odaya katıl</button></div><div id="onlineStatus">Render sunucu adresi bağlanınca odalar çalışır.</div><button id="closeOnline" class="secondary">Kapat</button></div></div>
+<!-- Yiğit Şehir Sürüşü 3D v1.4.0 -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/socket.io/socket.io.js"></script><script type="module">
 import * as THREE from 'three';
@@ -674,6 +688,201 @@ function updateDrivingCamera(){
   camera.position.copy(car.localToWorld(cameraLocal));camera.lookAt(car.localToWorld(lookLocal));
  }
 }
+// v1.4.0 complete systems: enhanced weather, fuel station, police pursuit and customization. Existing multiplayer racing is retained.
+let v14Fuel=100, v14Weather=0, v14Police=false, v14PoliceGroup=null, v14Rain=null, v14PoliceClock=0;
+let v14Station=null, v14StationPos=null, v14PoliceHitCooldown=0, v14LightningClock=0, v14LightningFlash=0, v14PaintIndex=0, v14Spoiler=null;
+let v14LightningLight=null, v14WetMaterials=[], v14PoliceSpeed=0, v14PoliceLastPos=null, v14TicketCooldown=0;
+let v14Patrols=[],v14PuddlesGroup=null,v14SplashGroup=null,v14ReflectionGroup=null,v14SplashClock=0,v14SplashItems=[]; 
+let v14FinePendingUntil=0,v14FinePaidCooldown=0,v14LastPatrolHit=0;
+const v14WeatherNames=['Açık','Yağmur','Kar','Sis','Fırtına'];
+const v14Status=()=>{const el=$('v14Status');if(el)el.textContent='Yakıt: %'+Math.round(v14Fuel)+' · Hava: '+v14WeatherNames[v14Weather];const h=$('fuelHud');if(h)h.textContent='⛽ Yakıt %'+Math.round(v14Fuel)};
+
+function v14CreatePoliceCar(){
+ const g=new THREE.Group();
+ const bodyMat=new THREE.MeshStandardMaterial({color:0xf3f5f7,metalness:.28,roughness:.42});
+ const roofMat=new THREE.MeshStandardMaterial({color:0x172536,metalness:.2,roughness:.48});
+ const stripeMat=new THREE.MeshStandardMaterial({color:0x123d78,metalness:.25,roughness:.38});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2.05,.68,4.15),bodyMat);body.position.y=.76;g.add(body);
+ const hood=new THREE.Mesh(new THREE.BoxGeometry(1.92,.18,1.05),bodyMat);hood.position.set(0,1.12,1.35);g.add(hood);
+ const trunk=new THREE.Mesh(new THREE.BoxGeometry(1.92,.18,.82),bodyMat);trunk.position.set(0,1.1,-1.52);g.add(trunk);
+ const stripe=new THREE.Mesh(new THREE.BoxGeometry(2.075,.2,2.35),stripeMat);stripe.position.set(0,.87,-.05);g.add(stripe);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(1.62,.53,1.82),roofMat);roof.position.set(0,1.31,-.12);g.add(roof);
+ const barMat=new THREE.MeshStandardMaterial({color:0xff2438,emissive:0x8b0010,emissiveIntensity:2});
+ const bar=new THREE.Mesh(new THREE.BoxGeometry(1.28,.17,.36),barMat);bar.position.set(0,1.66,-.12);g.add(bar);
+ const blueMat=new THREE.MeshStandardMaterial({color:0x204cff,emissive:0x102cff,emissiveIntensity:1.8});
+ const blue=new THREE.Mesh(new THREE.BoxGeometry(.35,.17,.36),blueMat);blue.position.set(-.42,1.67,-.12);g.add(blue);
+ const wheelMat=new THREE.MeshStandardMaterial({color:0x11151a,roughness:.9});
+ for(const x of [-1.04,1.04])for(const z of [-1.35,1.35]){
+  const w=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.2,12),wheelMat);w.rotation.z=Math.PI/2;w.position.set(x,.43,z);g.add(w);
+ }
+ g.userData.beacons=[bar,blue];
+ return g;
+}
+function v14InitPatrols(){
+ if(v14Patrols.length)return;
+ const routes=[
+  [{x:0,z:55},{x:0,z:-290}],
+  [{x:-78,z:20},{x:-78,z:280}],
+  [{x:78,z:-280},{x:78,z:280}],
+  [{x:-290,z:125},{x:290,z:125}]
+ ];
+ routes.forEach((route,i)=>{
+  const mesh=v14CreatePoliceCar();mesh.position.set(route[0].x,.55,route[0].z+(i%2?18:0));scene.add(mesh);
+  v14Patrols.push({mesh,route,index:1,direction:1,clock:i*.7,baseSpeed:8.5+i*.7});
+ });
+}
+function v14StartChase(message='🚨 Polis takibi başladı!'){
+ v14Police=true;
+ const btn=$('policeToggle');if(btn)btn.textContent='🚓 Polis takibi: Durdur';
+ if(!v14PoliceGroup){v14PoliceGroup=v14CreatePoliceCar();scene.add(v14PoliceGroup);}
+ const back=new THREE.Vector3(-Math.sin(car.rotation.y),0,-Math.cos(car.rotation.y));
+ v14PoliceGroup.position.copy(car.position).addScaledVector(back,23);v14PoliceGroup.position.y=.55;
+ v14PoliceGroup.rotation.y=car.rotation.y;v14PoliceSpeed=0;v14PoliceGroup.visible=true;
+ toast(message);
+}
+function v14IssueFine(reason,forceChase=false){
+ if(v14FinePaidCooldown>0)return;
+ v14FinePaidCooldown=9;v14TicketCooldown=9;
+ const fine=50;money=Math.max(0,money-fine);updateMoney();
+ toast('🚨 '+reason+' • 50 kredi ceza!'+(forceChase?' Polis peşine düştü!':' Durmazsan polis takip edecek!'));
+ if(forceChase)v14StartChase('🚨 Polis aracına çarptın! 50 kredi ceza ve takip başladı.');
+ else v14FinePendingUntil=performance.now()+3500;
+}
+function v14UpdatePatrols(dt){
+ if(!v14Patrols.length)return;
+ const now=performance.now();
+ v14Patrols.forEach((p)=>{
+  const target=p.route[p.index],dx=target.x-p.mesh.position.x,dz=target.z-p.mesh.position.z,dist=Math.hypot(dx,dz);
+  if(dist<3){p.index=(p.index+1)%p.route.length;}
+  else{
+   const yaw=Math.atan2(dx,dz);p.mesh.rotation.y=yaw;
+   const step=Math.min(dist,p.baseSpeed*dt);p.mesh.position.x+=Math.sin(yaw)*step;p.mesh.position.z+=Math.cos(yaw)*step;
+  }
+  p.clock+=dt;const flash=Math.floor(p.clock*5)%2===0;
+  const b=p.mesh.userData.beacons||[];if(b[0])b[0].material.emissive.setHex(flash?0xff2020:0x300000);if(b[1])b[1].material.emissive.setHex(flash?0x102040:0x204cff);
+  const d=Math.hypot(car.position.x-p.mesh.position.x,car.position.z-p.mesh.position.z);
+  const kmh=Math.abs(speed)*3.2;
+  if(d<4.0&&Math.abs(speed)>1.5&&now-v14LastPatrolHit>2500){
+   v14LastPatrolHit=now;v14IssueFine('Polis aracına çarpma',true);
+   applyCollision('Polis aracı');
+  }else if(d<18&&kmh>60&&v14FinePaidCooldown<=0){
+   v14IssueFine('Hız sınırı aşıldı (60 km/sa)',false);
+  }
+ });
+ if(v14FinePaidCooldown>0)v14FinePaidCooldown=Math.max(0,v14FinePaidCooldown-dt);
+ if(v14FinePendingUntil&&now>=v14FinePendingUntil){
+  v14FinePendingUntil=0;
+  if(Math.abs(speed)>2.5)v14StartChase('🚨 Ceza noktasından kaçtın! Polis takibi başladı.');
+  else toast('🚓 Ceza yazıldı. Yavaşladığın için takip sona erdi.');
+ }
+}
+function v14BuildRainEffects(){
+ if(!v14PuddlesGroup){
+  v14PuddlesGroup=new THREE.Group();scene.add(v14PuddlesGroup);
+  for(let i=0;i<28;i++){
+   const r=.7+Math.random()*2.1;
+   const mat=new THREE.MeshStandardMaterial({color:0x263d50,metalness:.72,roughness:.12,transparent:true,opacity:.42,depthWrite:false});
+   const puddle=new THREE.Mesh(new THREE.CircleGeometry(r,18),mat);puddle.rotation.x=-Math.PI/2;puddle.position.y=.105;puddle.position.x=(Math.random()-.5)*17;puddle.position.z=(Math.random()-.5)*17;
+   if(i%2===0)puddle.position.x=(Math.random()-.5)*70;else puddle.position.z=(Math.random()-.5)*70;
+   v14PuddlesGroup.add(puddle);
+  }
+ }
+ if(!v14SplashGroup){
+  v14SplashGroup=new THREE.Group();scene.add(v14SplashGroup);v14SplashItems=[];
+  for(let i=0;i<36;i++){
+   const mat=new THREE.MeshBasicMaterial({color:0xcceeff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false});
+   const ring=new THREE.Mesh(new THREE.RingGeometry(.08,.15,12),mat);ring.rotation.x=-Math.PI/2;ring.position.y=.13;ring.visible=false;v14SplashGroup.add(ring);v14SplashItems.push({mesh:ring,age:1});
+  }
+ }
+ if(!v14ReflectionGroup){
+  v14ReflectionGroup=new THREE.Group();scene.add(v14ReflectionGroup);
+  for(let i=0;i<18;i++){
+   const warm=i%2===0;
+   const mat=new THREE.MeshBasicMaterial({color:warm?0xffd18a:0xb9dfff,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide});
+   const strip=new THREE.Mesh(new THREE.PlaneGeometry(i<2?.38:.22+Math.random()*.28,i<2?5.5:2.5+Math.random()*5),mat);
+   strip.rotation.x=-Math.PI/2;
+   strip.position.set(i<2?(i===0?-.82:.82):(Math.random()-.5)*18,.12,i<2?4.2:(Math.random()-.5)*70);
+   if(i<2)mat.opacity=.3;
+   v14ReflectionGroup.add(strip);
+  }
+ }
+}
+function v14UpdateRainEffects(dt){
+ const on=v14Weather===1||v14Weather===4;
+ [v14PuddlesGroup,v14SplashGroup,v14ReflectionGroup].forEach(g=>{if(g)g.visible=on;});
+ if(!on)return;
+ const px=car.position.x,pz=car.position.z;
+ if(v14PuddlesGroup)v14PuddlesGroup.position.set(px,0,pz);
+ if(v14ReflectionGroup){v14ReflectionGroup.position.set(px,0,pz);v14ReflectionGroup.rotation.y=car.rotation.y;}
+ if(v14SplashGroup)v14SplashGroup.position.set(px,0,pz);
+ v14SplashClock+=dt;
+ if(v14SplashClock>.055){
+  v14SplashClock=0;
+  const item=v14SplashItems.find(x=>x.age>=1);
+  if(item){item.age=0;item.mesh.visible=true;item.mesh.position.set((Math.random()-.5)*28,.13,(Math.random()-.5)*28);item.mesh.scale.setScalar(.55);item.mesh.material.opacity=.52;}
+ }
+ v14SplashItems.forEach(x=>{if(x.age>=1)return;x.age=Math.min(1,x.age+dt*2.5);x.mesh.scale.setScalar(.55+x.age*2.1);x.mesh.material.opacity=.52*(1-x.age);if(x.age>=1)x.mesh.visible=false;});
+}
+
+function v14ClearWeather(){if(v14Rain){scene.remove(v14Rain);v14Rain.geometry.dispose();v14Rain.material.dispose();v14Rain=null;}}
+let v14WetOverlay=null;
+function v14SetWetRoads(on){
+ // Cache likely road/asphalt materials by name and appearance; keep originals for clear weather.
+ if(!v14WetMaterials.length){scene.traverse(o=>{if(!o.isMesh||!o.material)return;const name=(o.name||'').toLowerCase();const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){if(!m||!m.color)continue;const hex=m.color.getHex();const grey=Math.abs(((hex>>16)&255)-((hex>>8)&255))<30&&Math.abs(((hex>>8)&255)-(hex&255))<30; if(/road|street|asphalt|pavement|yol|path|track/.test(name)||(grey&&m.roughness!==undefined&&m.roughness>.55)){v14WetMaterials.push({m,color:hex,roughness:m.roughness});}}});}
+ v14WetMaterials.forEach(x=>{if(x.m){x.m.color.setHex(on?0x343f4b:x.color);if('roughness'in x.m)x.m.roughness=on?.12:x.roughness; x.m.needsUpdate=true;}});
+ // A subtle moving reflective sheen makes wet ground visible even when imported road meshes are unnamed.
+ if(on&&!v14WetOverlay){const geo=new THREE.PlaneGeometry(190,190);const mat=new THREE.MeshBasicMaterial({color:0x536a7d,transparent:true,opacity:.105,depthWrite:false,side:THREE.DoubleSide});v14WetOverlay=new THREE.Mesh(geo,mat);v14WetOverlay.rotation.x=-Math.PI/2;v14WetOverlay.position.y=.075;v14WetOverlay.renderOrder=2;scene.add(v14WetOverlay);}
+ if(v14WetOverlay){v14WetOverlay.visible=!!on;if(on){v14WetOverlay.position.x=car.position.x;v14WetOverlay.position.z=car.position.z;}}
+}
+function v14SetWeather(){
+ v14ClearWeather();
+ const isRain=v14Weather===1||v14Weather===4, isSnow=v14Weather===2;
+ if(isRain||isSnow){
+  const n=isSnow?1800:2600, positions=new Float32Array(n*3);
+  for(let i=0;i<n;i++){positions[i*3]=(Math.random()-.5)*90;positions[i*3+1]=Math.random()*48+2;positions[i*3+2]=(Math.random()-.5)*90;}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  const m=new THREE.PointsMaterial({color:isSnow?0xffffff:0xc8e2f5,size:isSnow?.48:.34,transparent:true,opacity:isSnow?1:.98,depthWrite:false,sizeAttenuation:true});
+  v14Rain=new THREE.Points(g,m);v14Rain.frustumCulled=false;scene.add(v14Rain);
+ }
+ if(!scene.fog)scene.fog=new THREE.FogExp2(0x9fc8e8,.0001);
+ const fog=scene.fog;let color=0x9fc8e8,density=0.0001;
+ if(v14Weather===1){color=0x718397;density=.010;}
+ if(v14Weather===2){color=0xc5d2dc;density=.005;}
+ if(v14Weather===3){color=0x9aa8b2;density=.030;}
+ if(v14Weather===4){color=0x536274;density=.014;}
+ fog.color.setHex(color);fog.density=density;
+ const haze=$('weatherHaze');if(haze){const hazeOpacity=[0,.10,.16,.34,.18][v14Weather];haze.style.opacity=String(hazeOpacity);haze.style.background=v14Weather===3?'linear-gradient(180deg,rgba(225,234,240,.58),rgba(210,222,230,.42))':v14Weather===2?'linear-gradient(180deg,rgba(235,245,252,.30),rgba(220,235,245,.16))':'linear-gradient(180deg,rgba(210,225,238,.24),rgba(190,210,225,.10))';}
+ if(isRain)v14BuildRainEffects();
+ v14SetWetRoads(isRain);
+ if(v14LightningLight){scene.remove(v14LightningLight);v14LightningLight=null;}
+ if(v14Weather===4){v14LightningLight=new THREE.PointLight(0xddeeff,0,180);v14LightningLight.position.set(0,35,0);scene.add(v14LightningLight);}
+ const w=$('weatherCycle');if(w)w.textContent='🌦️ Hava durumu: '+v14WeatherNames[v14Weather];
+ const q=$('weatherQuick');if(q)q.textContent='🌦️ HAVA: '+v14WeatherNames[v14Weather].toLocaleUpperCase('tr-TR');
+ v14Status();
+}
+const cycleWeather=()=>{v14Weather=(v14Weather+1)%5;v14SetWeather();toast('🌦️ Hava durumu: '+v14WeatherNames[v14Weather]);};const weatherButton=$('weatherCycle');if(weatherButton)weatherButton.onclick=cycleWeather;const weatherQuick=$('weatherQuick');if(weatherQuick)weatherQuick.onclick=cycleWeather;
+const fogRange=$('fogRange');if(fogRange)fogRange.oninput=()=>{if(scene.fog){const v=Number(fogRange.value)/100;const base=[.0001,.0065,.0032,.018,.009][v14Weather];scene.fog.density=v14Weather===0?.0001:base*(.55+v*2.0);const haze=$('weatherHaze');if(haze&&v14Weather!==0)haze.style.opacity=String(Math.min(.48,[0,.10,.16,.34,.18][v14Weather]+v*.12));} };
+
+const stationButton=$('fuelStationBuild');if(stationButton)stationButton.onclick=()=>{
+ if(v14Station){toast('⛽ Benzin istasyonun zaten kurulu.');return;}
+ v14Station=new THREE.Group();const base=new THREE.Mesh(new THREE.BoxGeometry(5.8,.18,4.2),new THREE.MeshStandardMaterial({color:0x303943,roughness:.8}));base.position.y=.09;v14Station.add(base);
+ const canopy=new THREE.Mesh(new THREE.BoxGeometry(6.2,.28,4.5),new THREE.MeshStandardMaterial({color:0xe8edf2,metalness:.25,roughness:.45}));canopy.position.set(0,3.2,0);v14Station.add(canopy);
+ const sign=new THREE.Mesh(new THREE.BoxGeometry(1.2,.8,.16),new THREE.MeshStandardMaterial({color:0xe53935,emissive:0x5b0808,emissiveIntensity:.5}));sign.position.set(0,3.75,-2.1);v14Station.add(sign);
+ for(const x of [-2.5,2.5]){const col=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,3.05,10),new THREE.MeshStandardMaterial({color:0xadb7c2,metalness:.5}));col.position.set(x,1.6,0);v14Station.add(col);}
+ const pump=new THREE.Group();const pb=new THREE.Mesh(new THREE.BoxGeometry(.85,1.45,.65),new THREE.MeshStandardMaterial({color:0xf4f5f6,metalness:.2}));pb.position.y=.8;pump.add(pb);const screen=new THREE.Mesh(new THREE.BoxGeometry(.52,.28,.05),new THREE.MeshStandardMaterial({color:0x172b3b,emissive:0x164b66,emissiveIntensity:1}));screen.position.set(0,1.12,.34);pump.add(screen);pump.position.set(1.35,0,.65);v14Station.add(pump);
+ const forward=new THREE.Vector3(Math.sin(car.rotation.y),0,Math.cos(car.rotation.y));const side=new THREE.Vector3(forward.z,0,-forward.x);v14StationPos=car.position.clone().addScaledVector(forward,16).addScaledVector(side,9);v14Station.position.set(v14StationPos.x,0,v14StationPos.z);scene.add(v14Station);toast('⛽ İstasyon kuruldu! Haritada aracının ön-sağında. İstasyona 8 metre yaklaş ve 50 krediyle doldur.');
+};
+const refillButton=$('fuelRefill');if(refillButton)refillButton.onclick=()=>{if(!v14StationPos||car.position.distanceTo(v14StationPos)>8){toast('⛽ Önce benzin istasyonuna yaklaş.');return;}if(v14Fuel>=99){toast('Benzin deposu zaten dolu.');return;}if(money<50){toast('Benzin için 50 kredi gerekiyor.');return;}money-=50;v14Fuel=100;updateMoney();v14Status();toast('⛽ Depo dolduruldu!');};
+const policeButton=$('policeToggle');if(policeButton)policeButton.onclick=()=>{if(v14Police){v14Police=false;v14PoliceGroup&&(v14PoliceGroup.visible=false);policeButton.textContent='🚓 Polis takibi: Başlat';toast('🚓 Aktif polis takibi durduruldu. Devriye polisleri şehirde kalır.');}else{v14StartChase('🚨 Polis takibi başladı! Polis arkandan geliyor.');}};
+let v14BodyKit=null,v14RimStyle=0,v14RimColorIndex=0;const v14RimColors=[0xc2cbd3,0x111820,0xd4af37,0x168cff,0xe53935];
+function applyRimStyle(){const col=v14RimColors[v14RimColorIndex%v14RimColors.length];wheels.forEach(w=>{w.children.forEach((m,i)=>{if(i===1&&m.material&&m.material.color){m.material.color.setHex(col);m.material.metalness=.88;m.material.roughness=.2;}})});modelWheelParts.forEach(w=>w.traverse(o=>{if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.color&&/rim|wheel|jant|alloy/.test(((o.name||'')+' '+(m.name||'')).toLowerCase()))m.color.setHex(col)})}}));}
+function toggleBodyKit(){if(v14BodyKit){car.remove(v14BodyKit);v14BodyKit=null;toast('Body kit çıkarıldı.');return;}v14BodyKit=new THREE.Group();const kitMat=new THREE.MeshStandardMaterial({color:0x101820,metalness:.55,roughness:.28});const front=new THREE.Mesh(new THREE.BoxGeometry(2.35,.14,.48),kitMat);front.position.set(0,.18,2.15);v14BodyKit.add(front);for(const x of [-1.13,1.13]){const skirt=new THREE.Mesh(new THREE.BoxGeometry(.16,.22,2.55),kitMat);skirt.position.set(x,.12,0);v14BodyKit.add(skirt);const diffuser=new THREE.Mesh(new THREE.BoxGeometry(.42,.16,.5),kitMat);diffuser.position.set(x*.72,.2,-2.16);v14BodyKit.add(diffuser);}car.add(v14BodyKit);toast('🏁 Sportif body kit takıldı!');}
+const rimUpgradeBtn=$('rimUpgrade');if(rimUpgradeBtn)rimUpgradeBtn.onclick=()=>{v14RimStyle=(v14RimStyle+1)%3;const patterns=[0xc2cbd3,0x202a35,0xd4af37];v14RimColorIndex=v14RimStyle;applyRimStyle();toast(['Klasik alaşım jant','Siyah spor jant','Altın performans jant'][v14RimStyle]+' takıldı.');};
+const rimColorBtn=$('rimColor');if(rimColorBtn)rimColorBtn.onclick=()=>{v14RimColorIndex=(v14RimColorIndex+1)%v14RimColors.length;applyRimStyle();toast('Jant rengi değiştirildi.');};
+const bodyKitBtn=$('bodyKitInstall');if(bodyKitBtn)bodyKitBtn.onclick=toggleBodyKit;
+const paintButton=$('customizePaint');if(paintButton)paintButton.onclick=()=>{const colors=[0xe53935,0x1565c0,0x19a36b,0xf4d03f,0xeeeeee,0x20252b,0x8e44ad];const c=colors[v14PaintIndex++%colors.length];visual.traverse(o=>{if(o.isMesh&&o.material&&o.material.color){const name=(o.name||'').toLowerCase();if(name.includes('wheel')||name.includes('glass')||name.includes('tire')||name.includes('lamp'))return;if(o.material.userData&&o.material.userData.keepOriginal)return;o.material.color.setHex(c);}});toast('🎨 Yeni araç rengi uygulandı!');};
+const spoilerButton=$('spoilerInstall');if(spoilerButton)spoilerButton.onclick=()=>{if(v14Spoiler){toast('🏎️ Spoiler zaten takılı.');return;}v14Spoiler=new THREE.Group();const wing=new THREE.Mesh(new THREE.BoxGeometry(2.1,.12,.48),new THREE.MeshStandardMaterial({color:0x171b20,metalness:.55,roughness:.3}));wing.position.set(0,1.55,-1.75);v14Spoiler.add(wing);for(const x of [-.72,.72]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.1,.5,.12),new THREE.MeshStandardMaterial({color:0x171b20,metalness:.5}));leg.position.set(x,1.32,-1.7);v14Spoiler.add(leg);}car.add(v14Spoiler);toast('🏎️ Spoiler takıldı!');};
+// Online room racing remains on the game's existing multiplayer system.
 function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(steeringMode==='gamepad'){const pads=navigator.getGamepads?navigator.getGamepads():[];const gp=pads&&Array.from(pads).find(Boolean);if(gp){const ax=gp.axes[0]||0;keys.left=ax<-.22;keys.right=ax>.22;keys.gas=!!(gp.buttons[7]?.pressed||gp.buttons[0]?.pressed);keys.brake=!!(gp.buttons[6]?.pressed||gp.buttons[1]?.pressed);if(fly){keys.flyUp=!!gp.buttons[3]?.pressed;keys.flyDown=!!gp.buttons[2]?.pressed}}else{keys.gas=keys.brake=keys.left=keys.right=keys.flyUp=keys.flyDown=false}}if(engine){
  const normalMax=fly?65:48+engineUpgrade*5;
  if(keys.brake){if(speed>0.8)speed=Math.max(0,speed-(fly?65:90)*dt);else speed=Math.max(-18,speed-24*dt);}
@@ -694,12 +903,18 @@ if(inBackrooms){
  if(!hit){car.position.x=nx;car.position.z=nz;}
  else{applyCollision(hit.kind||'engel');}
 }}
-if(fly){const climb=keys.flyUp?1:keys.flyDown?-1:0;car.position.y=THREE.MathUtils.clamp(car.position.y+climb*dt*12,1.2,120);if(!climb)car.position.y=THREE.MathUtils.lerp(car.position.y,Math.max(3.3,car.position.y),.01);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-steer*.28,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,keys.gas?-.12:0,.04)}else{car.position.y=THREE.MathUtils.lerp(car.position.y,.55,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,0,.08);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,0,.08)}car.rotation.z+=airFlip*.018;airFlip*=.94;wheels.forEach((w,i)=>{w.rotation.x-=speed*dt*.34;if(i%2===1)w.rotation.y=steer*.32});modelWheelParts.forEach((w,i)=>{w.rotation.x-=speed*dt*.34;if(i<2)w.rotation.y=steer*.22});blink+=dt;const indicatorOn=(signal!==0||hazard)&&Math.floor(blink*2.2)%2===0;
+if(fly){const climb=keys.flyUp?1:keys.flyDown?-1:0;car.position.y=THREE.MathUtils.clamp(car.position.y+climb*dt*12,1.2,120);if(!climb)car.position.y=THREE.MathUtils.lerp(car.position.y,Math.max(3.3,car.position.y),.01);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-steer*.28,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,keys.gas?-.12:0,.04)}else{car.position.y=THREE.MathUtils.lerp(car.position.y,.55,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,0,.08);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,0,.08)}car.rotation.z+=airFlip*.018;airFlip*=.94;wheels.forEach((w,i)=>{w.rotation.x-=speed*dt*.62;if(i%2===1)w.rotation.y=steer*.48});modelWheelParts.forEach((w,i)=>{w.rotation.x-=speed*dt*.62;if(i<2)w.rotation.y=steer*.32});blink+=dt;const indicatorOn=(signal!==0||hazard)&&Math.floor(blink*2.2)%2===0;
 indicatorMats.forEach(o=>{const active=hazard||signal===o.side;o.mat.emissiveIntensity=active&&indicatorOn?2.8:0;o.mat.color.setHex(active&&indicatorOn?0xffb326:0x5b3712)});
 const blinkPhase=Math.floor(blink*2.2);if((signal!==0||hazard)&&blinkPhase!==lastIndicatorPhase){sound(1050,.055,'square',.018);lastIndicatorPhase=blinkPhase}else if(signal===0&&!hazard)lastIndicatorPhase=-1;
 const trafficTime=(performance.now()/1000);trafficLights.forEach(t=>{const phase=(trafficTime+t.offset)%18;const active=phase<8?0:phase<9.5?1:2;t.bulbs.forEach((m,i)=>m.emissiveIntensity=i===active?2.4:.06)});
 pedestrians.forEach(p=>{const t=trafficTime*p.speed+p.phase*7;p.g.position.x=p.baseX+Math.sin(t*.18)*1.1;p.g.position.z=p.baseZ+Math.cos(t*.18)*1.1;});
-headMat.emissiveIntensity=engine?.3:0;tailMat.emissiveIntensity=keys.brake?.8:.2;$('speed').textContent=Math.round(Math.abs(speed)*3.2);if(drift&&Math.abs(steer)>.5&&speed>8&&Math.random()<.012){money+=1;updateMoney()}
+headMat.emissiveIntensity=engine?.3:0;tailMat.emissiveIntensity=keys.brake?.8:.2;// Fuel consumption only while the engine is driving; empty tank prevents acceleration.
+if(engine&&(Math.abs(speed)>1||keys.gas||nitro)){const movingLoad=Math.max(Math.abs(speed)/55,.18);const throttleLoad=keys.gas?.22:0;const nitroLoad=nitro?.55:0;v14Fuel=Math.max(0,v14Fuel-dt*(.12+movingLoad*.42+throttleLoad+nitroLoad));if(v14Fuel<=0){speed*=.94;if(Math.random()<.02)toast('⛽ Benzin bitti! İstasyona git ve 50 krediyle doldur.');}}if(v14Fuel<=0&&keys.gas){speed=Math.min(speed,0);if(Math.random()<.012)toast('⛽ Yakıt bitti! Gaz artık hızlandırmıyor. İstasyonda 50 krediyle doldur.');}v14Status();
+if(v14Rain){const p=v14Rain.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-dt*(v14Weather===2?8:76);let x=p.getX(i),z=p.getZ(i);if(y<0){y=45+Math.random()*10;x=(Math.random()-.5)*90;z=(Math.random()-.5)*90;}if(v14Weather===2)x+=Math.sin(performance.now()*.0004+i)*dt*1.2;p.setXYZ(i,x,y,z);}p.needsUpdate=true;v14Rain.position.x=car.position.x;v14Rain.position.z=car.position.z;}if(v14WetOverlay&&v14WetOverlay.visible){v14WetOverlay.position.x=car.position.x;v14WetOverlay.position.z=car.position.z;}
+if(v14Weather===4){v14LightningClock+=dt;if(v14LightningClock>5+Math.random()*7){v14LightningClock=0;v14LightningFlash=.22;}if(v14LightningFlash>0){v14LightningFlash-=dt;if(v14LightningLight)v14LightningLight.intensity= v14LightningFlash>0?5:0;}}
+if(v14PoliceHitCooldown>0)v14PoliceHitCooldown-=dt;v14UpdatePatrols(dt);v14UpdateRainEffects(dt);
+if(v14PoliceGroup&&v14PoliceGroup.visible){v14PoliceClock+=dt;const toCar=new THREE.Vector3(car.position.x-v14PoliceGroup.position.x,0,car.position.z-v14PoliceGroup.position.z);const distance=toCar.length();if(distance>.01){const desiredYaw=Math.atan2(toCar.x,toCar.z);let delta=THREE.MathUtils.euclideanModulo(desiredYaw-v14PoliceGroup.rotation.y+Math.PI,Math.PI*2)-Math.PI;v14PoliceGroup.rotation.y+=THREE.MathUtils.clamp(delta,-dt*1.9,dt*1.9);v14PoliceSpeed=THREE.MathUtils.lerp(v14PoliceSpeed,Math.min(58,Math.max(24,Math.abs(speed)+17)),Math.min(1,dt*1.5));const step=Math.min(distance, v14PoliceSpeed*dt*.22);v14PoliceGroup.position.x+=Math.sin(v14PoliceGroup.rotation.y)*step;v14PoliceGroup.position.z+=Math.cos(v14PoliceGroup.rotation.y)*step;}v14PoliceGroup.position.y=.55;const beacon=v14PoliceGroup.children[2];if(beacon)beacon.material.emissive.setHex(Math.floor(v14PoliceClock*6)%2?0xff2020:0x204cff);if(v14LightningLight)v14LightningLight.position.set(car.position.x,35,car.position.z);if(v14PoliceHitCooldown<=0&&distance<3.4&&Math.abs(speed)>4){v14PoliceHitCooldown=2.2;applyCollision('Polis aracı');toast('🚓 Polis aracı seni yakaladı! Çarpışma hasarı aldın.');}}
+$('speed').textContent=Math.round(Math.abs(speed)*3.2);const dash=$('cockpitHUD');if(dash){dash.style.display=camMode===1?'block':'none';$('dashSpeed').textContent=Math.round(Math.abs(speed)*3.2);$('dashFuel').textContent=Math.round(v14Fuel)+'%';$('dashGear').textContent=keys.brake&&speed<0?'R':engine?'D':'P';$('dashStatus').textContent=engine?(fly?'UÇUŞ': 'SÜRÜŞ'):'KAPALI';$('dashSteering').style.transform='rotate('+(-steer*105)+'deg)';const rpm=Math.min(8,Math.max(.8,Math.abs(speed)*.11+(keys.gas?1.2:0)));$('rpmNeedle').style.transform='translateX(-50%) rotate('+(-65+rpm*16)+'deg)';}if(drift&&Math.abs(steer)>.5&&speed>8&&Math.random()<.012){money+=1;updateMoney()}
 // Checkpoint progression: each hoop must be crossed in order.
 if(checkpointActive&&checkpointIndex<checkpointPoints.length){const target=checkpointRings[checkpointIndex];if(target&&Math.hypot(car.position.x-target.position.x,car.position.z-target.position.z)<3.1&&Math.abs(car.position.y-target.position.y)<3.4){checkpointIndex++;sound(820,.13,'sine',.06);toast('⭕ Kontrol noktası '+checkpointIndex+'/'+checkpointPoints.length);updateCheckpointVisuals();if(checkpointIndex>=checkpointPoints.length){checkpointActive=false;checkpointGroup.visible=false;money+=100;updateMoney();setActivityStatus('Parkur tamamlandı! +100 kredi kazandın.');toast('🏆 Tüm çemberler tamamlandı! +100 kredi');sound(990,.4,'sine',.08)}}}
 // Collect nearby track coins (only present while on the online race circuit).
@@ -717,6 +932,6 @@ if(parkingMode&&!parkingRewarded&&Math.abs(speed)<.65&&car.position.distanceTo(n
 for(const id in remotes){let r=remotes[id],m=r.mesh;m.position.lerp(new THREE.Vector3(r.x,r.y,r.z),.22);m.rotation.y=THREE.MathUtils.lerp(m.rotation.y,r.rot,.22)}
 if(performance.now()-lastSend>100){sendState();lastSend=performance.now()}
 updateDrivingCamera();renderer.render(scene,camera)}
-const clock=new THREE.Clock();animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const clock=new THREE.Clock();v14InitPatrols();v14SetWeather();v14Status();animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 })();
 </script><script>window.addEventListener('error',function(e){if(e.message){var p=document.querySelector('#modal p');if(p&&document.querySelector('#modal').style.display!=='none')p.textContent='Oyun dosyası yüklenemedi: '+e.message+' — HTML dosyasını doğrudan açmak yerine Render oyun bağlantısını aç.';}});window.addEventListener('unhandledrejection',function(e){var p=document.querySelector('#modal p');if(p&&document.querySelector('#modal').style.display!=='none')p.textContent='Bir oyun bileşeni yüklenemedi. İnternet bağlantısını kontrol et ve oyunu Render bağlantısından aç.';});</script></body></html>
