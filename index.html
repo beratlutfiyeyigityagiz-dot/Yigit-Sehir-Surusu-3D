@@ -332,19 +332,40 @@ function prepareModelWheelPivots(root){
  root.updateMatrixWorld(true);
  const invRoot=root.matrixWorld.clone().invert();
  const found=[];
- root.traverse(o=>{if(!o.isMesh)return;const n=(o.name||'').toLowerCase();if(!/wheel|tire|tyre|lastik|teker/.test(n))return;
-  const worldPos=o.getWorldPosition(new THREE.Vector3());const localPos=worldPos.applyMatrix4(invRoot);
+ root.traverse(o=>{
+  if(!o.isMesh)return;
+  const n=(o.name||'').toLowerCase();
+  if(!/wheel|tire|tyre|lastik|teker/.test(n))return;
+  const worldPos=o.getWorldPosition(new THREE.Vector3());
+  const localPos=worldPos.applyMatrix4(invRoot).applyQuaternion(root.quaternion);
   found.push({mesh:o,localZ:localPos.z});
  });
  if(!found.length)return;
- const zs=found.map(x=>x.localZ).sort((a,b)=>a-b);const mid=(zs[0]+zs[zs.length-1])/2;
+ const zs=found.map(x=>x.localZ).sort((a,b)=>a-b);
+ const mid=(zs[0]+zs[zs.length-1])/2;
  found.forEach(({mesh,localZ})=>{
   const parent=mesh.parent;if(!parent)return;
-  const steerPivot=new THREE.Group();steerPivot.rotation.order='YXZ';steerPivot.position.copy(mesh.position);
-  parent.add(steerPivot);mesh.position.set(0,0,0);
-  const rollPivot=new THREE.Group();rollPivot.rotation.order='XYZ';steerPivot.add(rollPivot);rollPivot.add(mesh);
+  // Tekerleğin gerçek aksı, geometrisinin en ince boyutundan bulunur.
+  // GLB modellerinde aks X/Y/Z olabildiği için sabit X ekseni kullanılmaz.
+  const geometry=mesh.geometry;
+  if(!geometry.boundingBox)geometry.computeBoundingBox();
+  const box=geometry.boundingBox;
+  const dims=box?box.getSize(new THREE.Vector3()):new THREE.Vector3(1,1,1);
+  const axis=new THREE.Vector3(1,0,0);
+  if(dims.y<=dims.x&&dims.y<=dims.z)axis.set(0,1,0);
+  else if(dims.z<=dims.x&&dims.z<=dims.y)axis.set(0,0,1);
+  axis.multiply(mesh.scale).normalize().applyQuaternion(mesh.quaternion).normalize();
+  const steerPivot=new THREE.Group();
+  steerPivot.rotation.order='YXZ';
+  steerPivot.position.copy(mesh.position);
+  parent.add(steerPivot);
+  mesh.position.set(0,0,0);
+  const rollPivot=new THREE.Group();
+  steerPivot.add(rollPivot);
+  rollPivot.add(mesh);
   const front=localZ>mid;
-  modelWheelPivots.push({steerPivot,rollPivot,mesh,front});modelWheelParts.push(mesh);
+  modelWheelPivots.push({steerPivot,rollPivot,mesh,front,axle:axis});
+  modelWheelParts.push(mesh);
  });
 }
 
@@ -926,10 +947,10 @@ if(inBackrooms){
  if(!hit){car.position.x=nx;car.position.z=nz;}
  else{applyCollision(hit.kind||'engel');}
 }}
-if(fly){const climb=keys.flyUp?1:keys.flyDown?-1:0;car.position.y=THREE.MathUtils.clamp(car.position.y+climb*dt*12,1.2,120);if(!climb)car.position.y=THREE.MathUtils.lerp(car.position.y,Math.max(3.3,car.position.y),.01);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-steer*.28,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,keys.gas?-.12:0,.04)}else{car.position.y=THREE.MathUtils.lerp(car.position.y,.55,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,0,.08);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,0,.08)}car.rotation.z+=airFlip*.018;airFlip*=.94;const wheelRoll=speed*dt*1.65;
+if(fly){const climb=keys.flyUp?1:keys.flyDown?-1:0;car.position.y=THREE.MathUtils.clamp(car.position.y+climb*dt*12,1.2,120);if(!climb)car.position.y=THREE.MathUtils.lerp(car.position.y,Math.max(3.3,car.position.y),.01);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-steer*.28,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,keys.gas?-.12:0,.04)}else{car.position.y=THREE.MathUtils.lerp(car.position.y,.55,.08);car.rotation.x=THREE.MathUtils.lerp(car.rotation.x,0,.08);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,0,.08)}car.rotation.z+=airFlip*.018;airFlip*=.94;const wheelRoll=speed*dt*.55;
 // All wheels spin independently; only the front axle steers.
 wheels.forEach(w=>{if(w.userData.roll)w.userData.roll.rotation.x-=wheelRoll;w.rotation.y=THREE.MathUtils.lerp(w.rotation.y,w.userData.isFront?steer*.42:0,Math.min(1,dt*14));});
-modelWheelPivots.forEach(({steerPivot,rollPivot,front})=>{rollPivot.rotation.x-=wheelRoll;steerPivot.rotation.y=THREE.MathUtils.lerp(steerPivot.rotation.y,front?steer*.42:0,Math.min(1,dt*14));});blink+=dt;const indicatorOn=(signal!==0||hazard)&&Math.floor(blink*2.2)%2===0;
+modelWheelPivots.forEach(({steerPivot,rollPivot,front,axle})=>{rollPivot.rotateOnAxis(axle,-wheelRoll);steerPivot.rotation.y=THREE.MathUtils.lerp(steerPivot.rotation.y,front?steer*.42:0,Math.min(1,dt*14));});blink+=dt;const indicatorOn=(signal!==0||hazard)&&Math.floor(blink*2.2)%2===0;
 indicatorMats.forEach(o=>{const active=hazard||signal===o.side;o.mat.emissiveIntensity=active&&indicatorOn?2.8:0;o.mat.color.setHex(active&&indicatorOn?0xffb326:0x5b3712)});
 const blinkPhase=Math.floor(blink*2.2);if((signal!==0||hazard)&&blinkPhase!==lastIndicatorPhase){sound(1050,.055,'square',.018);lastIndicatorPhase=blinkPhase}else if(signal===0&&!hazard)lastIndicatorPhase=-1;
 const trafficTime=(performance.now()/1000);trafficLights.forEach(t=>{const phase=(trafficTime+t.offset)%18;const active=phase<8?0:phase<9.5?1:2;t.bulbs.forEach((m,i)=>m.emissiveIntensity=i===active?2.4:.06)});
